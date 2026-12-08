@@ -3,11 +3,11 @@
 set -u
 fail=0
 
-for d in Assets Packages ProjectSettings Documentation Backend Cloudflare Database/migrations Scripts Tests .github/workflows; do
+for d in Game/scenes Game/scripts Game/tests Documentation Backend Cloudflare Database/migrations Scripts Tests .github/workflows; do
   [ -d "$d" ] || { echo "FALTA carpeta: $d"; fail=1; }
 done
 
-for f in README.md CHANGELOG.md wrangler.jsonc package.json .gitignore; do
+for f in README.md CHANGELOG.md wrangler.jsonc package.json .gitignore Game/project.godot; do
   [ -f "$f" ] || { echo "FALTA archivo: $f"; fail=1; }
 done
 

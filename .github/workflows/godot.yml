@@ -1,0 +1,20 @@
+name: Godot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importar proyecto
+        run: godot --headless --path Game --import || true
+      - name: Pruebas de GDScript
+        run: godot --headless --path Game --script res://tests/run_tests.gd

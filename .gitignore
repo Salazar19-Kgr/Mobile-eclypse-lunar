@@ -1,4 +1,4 @@
-# Unity
+# (Unity ya no se usa)
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -25,3 +25,10 @@
 # Node / Cloudflare
 node_modules/
 .wrangler/
+
+# Godot
+.godot/
+*.import
+export_presets.cfg
+*.apk
+*.aab

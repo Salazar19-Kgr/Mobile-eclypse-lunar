@@ -10,14 +10,14 @@ Producto del ecosistema **Krypton Ecosystem**. Todo el contenido (personajes, ma
 | Base de datos del jugador, economia y gacha (Supabase, con RLS) | IMPLEMENTADO y PROBADO |
 | Worker de Cloudflare (`/health`) | IMPLEMENTADO y PROBADO en local |
 | Validacion automatica (estructura, RLS, secretos, pruebas) | IMPLEMENTADO |
-| Proyecto del motor (Unity) | PENDIENTE (Etapa 3) |
+| Proyecto del motor (Godot 4.7) | IMPLEMENTADO (esqueleto); PRUEBAS sin verificar hasta la primera ejecucion de CI |
 | Compilacion de APK | PENDIENTE (Etapa 12) |
 
 Detalle completo en `Documentation/DIAGNOSTICO.md`.
 
 ## Estructura
 
-- `Assets/`, `Packages/`, `ProjectSettings/` - proyecto del motor (Etapa 3)
+- `Game/` - proyecto Godot (`project.godot`, `scenes/`, `scripts/`, `tests/`)
 - `Backend/` - logica de servidor (Etapa 10)
 - `Cloudflare/worker/` - Worker de Cloudflare (`wrangler.jsonc` en la raiz)
 - `Database/migrations/` - migraciones SQL numeradas, con RLS
@@ -28,7 +28,7 @@ Detalle completo en `Documentation/DIAGNOSTICO.md`.
 
 ## Reglas de seguridad
 
-- Unity nunca contiene `service_role` ni claves privadas.
+- El juego nunca contiene `service_role` ni claves privadas.
 - El jugador solo lee su progreso, su monedero y su historial; las escrituras criticas las hace el servidor.
 - Toda tabla nueva en `public` debe activar RLS (lo comprueba `Scripts/validar_estructura.sh`).
 - Los secretos viven en Cloudflare (Workers Secrets) y GitHub Actions Secrets, nunca en el repo.

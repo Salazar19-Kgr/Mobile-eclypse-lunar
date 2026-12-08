@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 0.3.0
+- Motor cambiado a Godot 4.7.2 (sin licencia). Se eliminan las carpetas vacias de Unity.
+- Nuevo proyecto `Game/` con escena de arranque y ajustes graficos (calidad baja y 30 FPS por defecto; subir calidad exige reinicio).
+- Pruebas de GDScript (`Game/tests/run_tests.gd`) y flujo `godot.yml` en el contenedor godot-ci 4.7.2. Sin ejecutar aun.
+
+## 0.2.0 - 2026-12-07
+- Migracion 0003: eclypsegemas (se ganan) y gemas (se compran) son monedas separadas; las tiradas registran con que moneda se pagaron.
+- Documentacion: estado real de GitHub y Cloudflare, decision de motor en `MOTOR.md`.
+
 ## 0.1.0 - 2026-12-07
 - Estructura inicial del repositorio y documentacion (diagnostico, arquitectura, diseno del juego).
 - Base de datos del jugador con RLS (migracion 0001).
