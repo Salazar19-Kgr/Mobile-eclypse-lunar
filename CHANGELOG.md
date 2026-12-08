@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 0.4.0
+- Mundo con 6 naciones, una por elemento: datos en `Game/data/naciones.json`, documento `MUNDO.md` y pruebas `Tests/mundo.test.mjs`.
+
 ## 0.3.0
 - Motor cambiado a Godot 4.7.2 (sin licencia). Se eliminan las carpetas vacias de Unity.
 - Nuevo proyecto `Game/` con escena de arranque y ajustes graficos (calidad baja y 30 FPS por defecto; subir calidad exige reinicio).

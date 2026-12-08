@@ -1,0 +1,59 @@
+{
+  "mundo": {"nombre_provisional": "Eclypsia", "version_datos": 1, "orden_progresion": ["lunaria", "marevia", "zefirra", "tectara", "pirakar", "hielmark"]},
+  "naciones": [
+    {"id": "lunaria", "nombre": "Lunaria", "elemento": "nature", "provisional": true,
+     "bioma": "Bosques de luz lunar, claros con flores que brillan de noche y un gran lago espejo.",
+     "capital": "Alba Silente",
+     "gobernante": {"nombre": "Selenia Vael", "titulo": "Regente del Claro", "arma": "catalyst", "rol": "sanador"},
+     "misiones_gobernante": 4, "torres_nacion": 1, "torres_pequenas": 5,
+     "materiales_ascension": ["Pétalo lunar", "Raíz de claro", "Savia plateada", "Semilla de vigilia"],
+     "enemigos": [
+       {"aspecto": "Guardián de zarzas", "monedas": "Zarzal Ámbar", "libros": "Zarzal Violeta"},
+       {"aspecto": "Espíritu de lirio", "monedas": "Lirio Ceniza", "libros": "Lirio Alba"}]},
+    {"id": "marevia", "nombre": "Marévia", "elemento": "water", "provisional": false,
+     "bioma": "Archipiélago de mareas con ciudades sobre pilotes, arrecifes y cascadas que caen al mar.",
+     "capital": "Puerto Nácar",
+     "gobernante": {"nombre": "Orsolo Marek", "titulo": "Almirante de la Marea", "arma": "spear", "rol": "apoyo"},
+     "misiones_gobernante": 5, "torres_nacion": 2, "torres_pequenas": 6,
+     "materiales_ascension": ["Perla de marea", "Coral cantor", "Escama de bruma", "Brújula de sal"],
+     "enemigos": [
+       {"aspecto": "Asaltante de arrecife", "monedas": "Asaltante Turquesa", "libros": "Asaltante Índigo"},
+       {"aspecto": "Constructo de ancla", "monedas": "Ancla Cobre", "libros": "Ancla Azul"}]},
+    {"id": "zefirra", "nombre": "Zefirra", "elemento": "wind", "provisional": false,
+     "bioma": "Mesetas altas y torres de piedra unidas por puentes, con corrientes de aire que sirven para planear.",
+     "capital": "Cumbre Alisio",
+     "gobernante": {"nombre": "Aldara Quinn", "titulo": "Voz de los Alisios", "arma": "bow", "rol": "dano a distancia"},
+     "misiones_gobernante": 5, "torres_nacion": 2, "torres_pequenas": 6,
+     "materiales_ascension": ["Pluma de alisio", "Veleta antigua", "Hilo de nube", "Cristal de brisa"],
+     "enemigos": [
+       {"aspecto": "Espíritu de remolino", "monedas": "Remolino Perla", "libros": "Remolino Jade"},
+       {"aspecto": "Asaltante planeador", "monedas": "Planeador Gris", "libros": "Planeador Lila"}]},
+    {"id": "tectara", "nombre": "Tectara", "elemento": "earth", "provisional": false,
+     "bioma": "Cañones rojos, minas profundas y ciudades talladas en la roca, con cristales que reaccionan al sonido.",
+     "capital": "Forja Geoda",
+     "gobernante": {"nombre": "Brogan Tull", "titulo": "Maestro de la Veta", "arma": "sword", "rol": "escudo y dano"},
+     "misiones_gobernante": 8, "torres_nacion": 2, "torres_pequenas": 7,
+     "materiales_ascension": ["Geoda quebrada", "Lingote de veta", "Polvo de cuarzo", "Sello de cantera"],
+     "enemigos": [
+       {"aspecto": "Constructo de cantera", "monedas": "Cantera Ocre", "libros": "Cantera Turmalina"},
+       {"aspecto": "Guardián de grava", "monedas": "Grava Marrón", "libros": "Grava Carmín"}]},
+    {"id": "pirakar", "nombre": "Pirakar", "elemento": "fire", "provisional": false,
+     "bioma": "Caldera volcánica con ríos de lava, forjas abiertas y ciudades de obsidiana que se encienden de noche.",
+     "capital": "Brasa Alta",
+     "gobernante": {"nombre": "Iskra Dorrel", "titulo": "Soberana de la Caldera", "arma": "sword", "rol": "dano principal"},
+     "misiones_gobernante": 8, "torres_nacion": 2, "torres_pequenas": 7,
+     "materiales_ascension": ["Ascua viva", "Obsidiana fundida", "Hollín dorado", "Núcleo de caldera"],
+     "enemigos": [
+       {"aspecto": "Espíritu de ceniza", "monedas": "Ceniza Naranja", "libros": "Ceniza Rubí"},
+       {"aspecto": "Constructo de forja", "monedas": "Forja Bronce", "libros": "Forja Escarlata"}]},
+    {"id": "hielmark", "nombre": "Hielmark", "elemento": "ice", "provisional": false,
+     "bioma": "Cumbres nevadas, glaciares con cuevas azules y aldeas bajo auroras permanentes.",
+     "capital": "Fiordo Cristal",
+     "gobernante": {"nombre": "Vesna Holt", "titulo": "Guardiana del Glaciar", "arma": "catalyst", "rol": "control"},
+     "misiones_gobernante": 5, "torres_nacion": 2, "torres_pequenas": 6,
+     "materiales_ascension": ["Esquirla de glaciar", "Escarcha eterna", "Colmillo de ventisca", "Núcleo de aurora"],
+     "enemigos": [
+       {"aspecto": "Asaltante de ventisca", "monedas": "Ventisca Blanca", "libros": "Ventisca Zafiro"},
+       {"aspecto": "Espíritu de escarcha", "monedas": "Escarcha Plata", "libros": "Escarcha Violeta"}]}
+  ]
+}
