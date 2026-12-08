@@ -1,7 +1,41 @@
 # MOBILE ECLYPSE LUNAR
 
-RPG 3D de mundo abierto, fantasia anime. Android primero. Producto de Krypton Ecosystem.
-Todo el contenido es original.
+RPG de accion 3D en tercera persona, mundo abierto, fantasia anime. Android primero; PC e iOS despues.
+Producto del ecosistema **Krypton Ecosystem**. Todo el contenido (personajes, mapas, musica, historia, arte) es original.
 
-## Estado
-Etapa 1: auditoria de servicios.
+## Estado (Etapa 2 de 12)
+
+| Parte | Estado |
+|---|---|
+| Base de datos del jugador, economia y gacha (Supabase, con RLS) | IMPLEMENTADO y PROBADO |
+| Worker de Cloudflare (`/health`) | IMPLEMENTADO y PROBADO en local |
+| Validacion automatica (estructura, RLS, secretos, pruebas) | IMPLEMENTADO |
+| Proyecto del motor (Unity) | PENDIENTE (Etapa 3) |
+| Compilacion de APK | PENDIENTE (Etapa 12) |
+
+Detalle completo en `Documentation/DIAGNOSTICO.md`.
+
+## Estructura
+
+- `Assets/`, `Packages/`, `ProjectSettings/` - proyecto del motor (Etapa 3)
+- `Backend/` - logica de servidor (Etapa 10)
+- `Cloudflare/worker/` - Worker de Cloudflare (`wrangler.jsonc` en la raiz)
+- `Database/migrations/` - migraciones SQL numeradas, con RLS
+- `Documentation/` - diagnostico, arquitectura y diseno del juego
+- `Scripts/` - automatizacion y validacion
+- `Tests/` - pruebas
+- `.github/workflows/` - CI
+
+## Reglas de seguridad
+
+- Unity nunca contiene `service_role` ni claves privadas.
+- El jugador solo lee su progreso, su monedero y su historial; las escrituras criticas las hace el servidor.
+- Toda tabla nueva en `public` debe activar RLS (lo comprueba `Scripts/validar_estructura.sh`).
+- Los secretos viven en Cloudflare (Workers Secrets) y GitHub Actions Secrets, nunca en el repo.
+
+## Probar en local
+
+```bash
+npm test
+bash Scripts/validar_estructura.sh
+```

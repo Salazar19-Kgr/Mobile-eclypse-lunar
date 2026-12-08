@@ -1,0 +1,6 @@
+{
+  "name": "mobile-eclypse-lunar",
+  "main": "Cloudflare/worker/src/index.js",
+  "compatibility_date": "2025-09-01",
+  "observability": { "enabled": true }
+}
