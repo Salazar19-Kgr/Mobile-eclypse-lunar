@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 0.6.0
+- Compañera Lumi: expresiones y acciones, dialogos traducibles (es), historial, acompañante flotante e interfaz (`Game/scripts/lumi/`), retrato y referencia de arte. Falta el arte por capas y probar en Godot; ver `Documentation/LUMI.md`.
+
 ## 0.5.0
 - Web de presentacion en `Web/` (vidrio liquido, animaciones y la guia Luma). Cloudflare la sirve en `/`; `/health` sigue en el Worker.
 

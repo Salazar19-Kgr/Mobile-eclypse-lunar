@@ -3,6 +3,9 @@ extends SceneTree
 ## Sale con codigo 0 si todo pasa y 1 si algo falla.
 
 const GraphicsSettings := preload("res://scripts/settings/graphics_settings.gd")
+const Emotions := preload("res://scripts/lumi/lumi_emotions.gd")
+const Dialogue := preload("res://scripts/lumi/lumi_dialogue.gd")
+const History := preload("res://scripts/lumi/lumi_history.gd")
 
 var _fallos := 0
 var _total := 0
@@ -35,5 +38,28 @@ func _init() -> void:
 	var gs2 := GraphicsSettings.new()
 	gs2.load_from_disk(ruta)
 	_check("cargar ajustes", gs2.quality == "medium" and gs2.fps_limit == 60)
+	_pruebas_lumi()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
+
+func _pruebas_lumi() -> void:
+	_check("9 expresiones", Emotions.EXPRESIONES.size() == 9)
+	_check("toda accion tiene expresion y movimiento", Emotions.ACCIONES.all(func(a): return Emotions.es_expresion(Emotions.expresion_de(a)) and Emotions.MOVIMIENTO.has(a)))
+	var d := Dialogue.new()
+	_check("carga dialogos en espanol", d.load_locale("es"))
+	_check("idioma inexistente falla", not Dialogue.new().load_locale("zz"))
+	_check("existe saludo_inicial", d.has_line("saludo_inicial"))
+	_check("siguiente de saludo", d.next_id("saludo_inicial") == "presentacion")
+	_check("opcion 0 va a mec_movimiento", d.next_id("presentacion", 0) == "mec_movimiento")
+	_check("opcion fuera de rango no avanza", d.next_id("presentacion", 9) == "")
+	_check("hay consejos", d.advice_ids().size() >= 3)
+	_check("todas las emociones existen", d.ids().all(func(i): return Emotions.es_expresion(str(d.get_line(i).get("emocion", "")))))
+	_check("escritura progresiva", Dialogue.visible_chars("hola mundo", 0.1) == 3 and Dialogue.is_finished("hola", 1.0))
+	var h := History.new()
+	for i in 60:
+		h.add("x%d" % i, "t")
+	_check("historial limitado a 50", h.entries.size() == 50 and h.entries[0]["id"] == "x10")
+	_check("guardar y cargar historial", h.save_to_disk("user://test_hist.json") == OK)
+	var h2 := History.new()
+	h2.load_from_disk("user://test_hist.json")
+	_check("historial recuperado", h2.entries.size() == 50)
