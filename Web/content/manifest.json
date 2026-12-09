@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "nota": "Lista de paquetes de recursos que el juego descarga al entrar. Vacia hasta que existan paquetes reales.",
+  "base_url": "https://mobile-eclypse-lunar.prds33735435.workers.dev/content/",
+  "packs": []
+}

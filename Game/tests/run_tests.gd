@@ -6,7 +6,10 @@ const GraphicsSettings := preload("res://scripts/settings/graphics_settings.gd")
 const Emotions := preload("res://scripts/lumi/lumi_emotions.gd")
 const Dialogue := preload("res://scripts/lumi/lumi_dialogue.gd")
 const History := preload("res://scripts/lumi/lumi_history.gd")
+const PackManager := preload("res://scripts/content/pack_manager.gd")
 const QualityProfile := preload("res://scripts/settings/quality_profile.gd")
+const CombatMath := preload("res://scripts/combat/combat_math.gd")
+const Combatant := preload("res://scripts/combat/combatant.gd")
 
 var _fallos := 0
 var _total := 0
@@ -41,6 +44,8 @@ func _init() -> void:
 	_check("cargar ajustes", gs2.quality == "medium" and gs2.fps_limit == 60)
 	_pruebas_lumi()
 	_pruebas_mundo()
+	_pruebas_paquetes()
+	_pruebas_combate()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -68,14 +73,58 @@ func _pruebas_lumi() -> void:
 
 func _pruebas_mundo() -> void:
 	for q in GraphicsSettings.QUALITIES:
-		_check("perfil de calidad %s completo" % q, QualityProfile.PERFILES.has(q) and QualityProfile.for_quality(q).has_all(["shadows", "msaa", "glow", "trees", "far"]))
+		_check("perfil de calidad %s completo" % q, QualityProfile.PERFILES.has(q) and QualityProfile.for_quality(q).has_all(["shadows", "msaa", "glow", "trees", "far", "particulas"]))
 	_check("calidad baja sin sombras ni brillo", not QualityProfile.for_quality("low")["shadows"] and not QualityProfile.for_quality("low")["glow"])
 	_check("mas calidad, mas arboles", QualityProfile.for_quality("high")["trees"] > QualityProfile.for_quality("low")["trees"])
 	_check("calidad desconocida usa la baja", QualityProfile.for_quality("zzz") == QualityProfile.for_quality("low"))
 	var scripts := [
 		"res://scripts/main.gd", "res://scripts/world/prototype_world.gd", "res://scripts/player/player.gd",
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
-		"res://scripts/lumi/lumi_ui.gd"]
+		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
+		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/ui/combat_hud.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))
+
+func _pruebas_paquetes() -> void:
+	var sha := "a".repeat(64)
+	var ok_text := '{"version":1,"base_url":"https://x/","packs":[{"id":"voces","file":"voces_v2.pck","version":2,"bytes":2097152,"sha256":"%s"}]}' % sha
+	var m := PackManager.parse_manifest(ok_text)
+	_check("lista valida se lee", m["ok"] and m["packs"].size() == 1)
+	_check("lista vacia es valida", PackManager.parse_manifest('{"version":1,"base_url":"","packs":[]}')["ok"])
+	_check("texto roto se rechaza", not PackManager.parse_manifest("no es json")["ok"])
+	_check("hash corto se rechaza", not PackManager.parse_manifest('{"packs":[{"id":"a","file":"a.pck","bytes":5,"sha256":"abc"}]}')["ok"])
+	_check("ruta con .. se rechaza", not PackManager.parse_manifest('{"packs":[{"id":"a","file":"../a.pck","bytes":5,"sha256":"%s"}]}' % sha)["ok"])
+	_check("falta paquete nuevo", PackManager.needed(m["packs"], {}).size() == 1)
+	_check("paquete al dia no se baja", PackManager.needed(m["packs"], {"voces": 2}).size() == 0)
+	_check("paquete viejo se actualiza", PackManager.needed(m["packs"], {"voces": 1}).size() == 1)
+	_check("suma de bytes", PackManager.total_bytes(m["packs"]) == 2097152)
+	_check("formato 2.0 MB", PackManager.format_size(2097152) == "2.0 MB")
+
+func _pruebas_combate() -> void:
+	_check("defensa 0 no reduce", is_equal_approx(CombatMath.reduccion_defensa(0.0, 1), 0.0))
+	_check("defensa 190 nivel 1 reduce 0.475", is_equal_approx(CombatMath.reduccion_defensa(190.0, 1), 190.0 / 400.0))
+	_check("la reduccion nunca pasa de 0.9", CombatMath.reduccion_defensa(100000.0, 1) <= 0.9)
+	_check("dano 100 x2 sin defensa = 200", CombatMath.calcular_dano(100.0, 2.0, 0.0, 0.0, 1, 1.0, false) == 200.0)
+	_check("reaccion x1.5 = 300", CombatMath.calcular_dano(100.0, 2.0, 0.0, 0.0, 1, 1.5, false) == 300.0)
+	_check("critico x1.5 sobre 300 = 450", CombatMath.calcular_dano(100.0, 2.0, 0.0, 0.0, 1, 1.5, true) == 450.0)
+	_check("el dano minimo es 1", CombatMath.calcular_dano(1.0, 0.1, 0.0, 99999.0, 1, 1.0, false) == 1.0)
+	var f := FileAccess.open("res://data/combate.json", FileAccess.READ)
+	var cfg = JSON.parse_string(f.get_as_text())
+	var tabla: Array = cfg["reacciones"]
+	_check("hay reaccion agua+fuego", CombatMath.buscar_reaccion("water", "fire", tabla).get("id", "") == "bruma")
+	_check("la reaccion no depende del orden", CombatMath.buscar_reaccion("fire", "water", tabla).get("id", "") == "bruma")
+	_check("mismo elemento no reacciona", CombatMath.buscar_reaccion("fire", "fire", tabla).is_empty())
+	_check("sin aura no reacciona", CombatMath.buscar_reaccion("", "fire", tabla).is_empty())
+	_check("bruma amplifica el fuego x2", CombatMath.mult_reaccion(CombatMath.buscar_reaccion("water", "fire", tabla), "fire") == 2.0)
+	var c := Combatant.new()
+	c.vida_max = 100.0
+	c.vida = 100.0
+	c.escudo = 30.0
+	c.recibir_dano(50.0)
+	_check("el escudo absorbe primero", c.escudo == 0.0 and c.vida == 80.0)
+	c.ganar_energia(1000.0)
+	_check("la energia no pasa del maximo", c.energia_llena() and c.energia == c.energia_max)
+	_check("primer elemento queda como aura", c.aplicar_elemento("water", tabla).is_empty() and c.aura == "water")
+	_check("segundo elemento dispara reaccion y limpia aura", c.aplicar_elemento("fire", tabla).get("id", "") == "bruma" and c.aura == "")

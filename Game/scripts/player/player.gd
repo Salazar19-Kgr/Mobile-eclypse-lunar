@@ -6,6 +6,7 @@ extends CharacterBody3D
 
 var controls: Control          ## touch_controls.gd
 var camera_rig: Node3D         ## camera_rig.gd
+var combate: Node              ## player_combat.gd
 var _jump := false
 var _gravity := float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
 

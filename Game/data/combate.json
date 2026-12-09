@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "nota": "Valores provisionales sin equilibrar.",
+  "constantes": {
+    "defensa_base": 200,
+    "defensa_por_nivel": 10,
+    "probabilidad_critico": 0.1,
+    "dano_critico": 1.5,
+    "duracion_aura_s": 8.0,
+    "energia_por_golpe": 6,
+    "energia_por_habilidad": 20,
+    "invulnerable_tras_golpe_s": 0.8
+  },
+  "elementos": {
+    "water": {
+      "nombre": "Agua",
+      "color": "#3fb8ff",
+      "forma": "anillo"
+    },
+    "ice": {
+      "nombre": "Hielo",
+      "color": "#9fe8ff",
+      "forma": "anillo"
+    },
+    "fire": {
+      "nombre": "Fuego",
+      "color": "#ff6b4a",
+      "forma": "columna"
+    },
+    "wind": {
+      "nombre": "Aire",
+      "color": "#7dffc8",
+      "forma": "espiral"
+    },
+    "earth": {
+      "nombre": "Tierra",
+      "color": "#e0a85c",
+      "forma": "columna"
+    },
+    "nature": {
+      "nombre": "Naturaleza",
+      "color": "#8fe35c",
+      "forma": "espiral"
+    }
+  },
+  "reacciones": [
+    {
+      "id": "bruma",
+      "nombre": "Bruma",
+      "elementos": [
+        "water",
+        "fire"
+      ],
+      "tipo": "amplificar",
+      "multiplicador": {
+        "fire": 2.0,
+        "water": 1.5
+      }
+    },
+    {
+      "id": "fractura",
+      "nombre": "Fractura",
+      "elementos": [
+        "ice",
+        "fire"
+      ],
+      "tipo": "amplificar",
+      "multiplicador": {
+        "fire": 2.0,
+        "ice": 1.5
+      }
+    },
+    {
+      "id": "ignicion",
+      "nombre": "Ignición",
+      "elementos": [
+        "nature",
+        "fire"
+      ],
+      "tipo": "quemadura",
+      "duracion_s": 4.0
+    },
+    {
+      "id": "brote",
+      "nombre": "Brote",
+      "elementos": [
+        "nature",
+        "water"
+      ],
+      "tipo": "semilla",
+      "dano_extra": 0.8
+    },
+    {
+      "id": "escarcha_viva",
+      "nombre": "Escarcha viva",
+      "elementos": [
+        "ice",
+        "water"
+      ],
+      "tipo": "congelar",
+      "duracion_s": 2.0
+    },
+    {
+      "id": "savia_congelada",
+      "nombre": "Savia congelada",
+      "elementos": [
+        "ice",
+        "nature"
+      ],
+      "tipo": "ralentizar",
+      "duracion_s": 4.0
+    },
+    {
+      "id": "coraza_fire",
+      "nombre": "Coraza",
+      "elementos": [
+        "earth",
+        "fire"
+      ],
+      "tipo": "escudo",
+      "porcentaje": 0.2,
+      "duracion_s": 6.0
+    },
+    {
+      "id": "coraza_water",
+      "nombre": "Coraza",
+      "elementos": [
+        "earth",
+        "water"
+      ],
+      "tipo": "escudo",
+      "porcentaje": 0.2,
+      "duracion_s": 6.0
+    },
+    {
+      "id": "coraza_ice",
+      "nombre": "Coraza",
+      "elementos": [
+        "earth",
+        "ice"
+      ],
+      "tipo": "escudo",
+      "porcentaje": 0.2,
+      "duracion_s": 6.0
+    },
+    {
+      "id": "coraza_nature",
+      "nombre": "Coraza",
+      "elementos": [
+        "earth",
+        "nature"
+      ],
+      "tipo": "escudo",
+      "porcentaje": 0.2,
+      "duracion_s": 6.0
+    },
+    {
+      "id": "arrastre_fire",
+      "nombre": "Arrastre",
+      "elementos": [
+        "wind",
+        "fire"
+      ],
+      "tipo": "dispersion",
+      "radio": 5.0,
+      "dano_mult": 0.3
+    },
+    {
+      "id": "arrastre_water",
+      "nombre": "Arrastre",
+      "elementos": [
+        "wind",
+        "water"
+      ],
+      "tipo": "dispersion",
+      "radio": 5.0,
+      "dano_mult": 0.3
+    },
+    {
+      "id": "arrastre_ice",
+      "nombre": "Arrastre",
+      "elementos": [
+        "wind",
+        "ice"
+      ],
+      "tipo": "dispersion",
+      "radio": 5.0,
+      "dano_mult": 0.3
+    },
+    {
+      "id": "arrastre_earth",
+      "nombre": "Arrastre",
+      "elementos": [
+        "wind",
+        "earth"
+      ],
+      "tipo": "dispersion",
+      "radio": 5.0,
+      "dano_mult": 0.3
+    },
+    {
+      "id": "arrastre_nature",
+      "nombre": "Arrastre",
+      "elementos": [
+        "wind",
+        "nature"
+      ],
+      "tipo": "dispersion",
+      "radio": 5.0,
+      "dano_mult": 0.3
+    }
+  ]
+}

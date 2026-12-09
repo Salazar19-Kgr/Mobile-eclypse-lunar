@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.9.0
+- Combate: ataque basico en combo de 3 golpes, habilidad elemental con enfriamiento y gran poder con cinematica de pelicula (camara lenta, barras de cine, tinte, zoom, titulo, destello). Efectos visuales por codigo, parada de impacto y sacudida de camara.
+- 15 reacciones elementales (todas las parejas), formula de dano con defensa y criticos, energia para el gran poder.
+- 25 enemigos de datos (2 variantes por pareja: monedas o libros) y el jefe Gran Zarza del Claro (solo datos). 6 enemigos de prueba en el claro de Lunaria, con aviso antes de golpear.
+- Interfaz de combate tactil. El boton Saltar pasa a la interfaz de combate. Tests de datos y de formulas. Godot sin ejecutar hasta CI.
+
 ## 0.7.0
 - Mundo jugable de prueba de Lunaria construido por codigo: terreno, cielo, agua, arboles, jugador, camara en tercera persona y controles tactiles. Shader toon propio. Calidad grafica por perfiles.
 - Voz de Lumi en espanol con la voz del sistema (TTS), activable.

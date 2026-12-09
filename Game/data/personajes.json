@@ -18,12 +18,24 @@
       "habilidad": {
         "nombre": "Destello de Eclipse",
         "descripcion": "Un corte de luz y sombra que daña al frente y marca al enemigo.",
-        "enfriamiento_s": 8
+        "enfriamiento_s": 8,
+        "multiplicador": 2.2,
+        "alcance": 4.0
       },
       "gran_poder": {
         "nombre": "Eclipse Total",
         "descripcion": "Oscurece la zona un instante y libera una gran explosión de luz.",
-        "energia": 80
+        "energia": 80,
+        "multiplicador": 6.0,
+        "radio": 8.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          1.0,
+          1.1,
+          1.6
+        ],
+        "alcance": 2.4
       }
     },
     {
@@ -42,12 +54,24 @@
       "habilidad": {
         "nombre": "Brote Lunar",
         "descripcion": "Planta un brote que cura al equipo durante 6 segundos.",
-        "enfriamiento_s": 12
+        "enfriamiento_s": 12,
+        "multiplicador": 1.6,
+        "alcance": 6.0
       },
       "gran_poder": {
         "nombre": "Claro de Plata",
         "descripcion": "Una zona de luz que cura y daña a los enemigos dentro.",
-        "energia": 60
+        "energia": 60,
+        "multiplicador": 4.5,
+        "radio": 9.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.8,
+          0.9,
+          1.3
+        ],
+        "alcance": 6.0
       }
     },
     {
@@ -66,12 +90,24 @@
       "habilidad": {
         "nombre": "Marea Alta",
         "descripcion": "Lanza una ola que empuja a los enemigos y los moja.",
-        "enfriamiento_s": 10
+        "enfriamiento_s": 10,
+        "multiplicador": 2.0,
+        "alcance": 4.5
       },
       "gran_poder": {
         "nombre": "Ancla Mayor",
         "descripcion": "Un ancla gigante atrae a los enemigos y los golpea.",
-        "energia": 70
+        "energia": 70,
+        "multiplicador": 5.5,
+        "radio": 8.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          1.0,
+          1.0,
+          1.5
+        ],
+        "alcance": 3.0
       }
     },
     {
@@ -90,12 +126,24 @@
       "habilidad": {
         "nombre": "Flecha de Alisio",
         "descripcion": "Un disparo con viento que atraviesa a varios enemigos.",
-        "enfriamiento_s": 8
+        "enfriamiento_s": 8,
+        "multiplicador": 2.0,
+        "alcance": 7.0
       },
       "gran_poder": {
         "nombre": "Tormenta de Plumas",
         "descripcion": "Lluvia de flechas sobre una zona amplia.",
-        "energia": 60
+        "energia": 60,
+        "multiplicador": 5.5,
+        "radio": 10.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.7,
+          0.8,
+          1.2
+        ],
+        "alcance": 10.0
       }
     },
     {
@@ -114,12 +162,24 @@
       "habilidad": {
         "nombre": "Muro de Veta",
         "descripcion": "Un escudo de roca que absorbe daño del equipo.",
-        "enfriamiento_s": 14
+        "enfriamiento_s": 14,
+        "multiplicador": 2.4,
+        "alcance": 3.5
       },
       "gran_poder": {
         "nombre": "Golpe de Cantera",
         "descripcion": "Un impacto sísmico que daña y aturde alrededor.",
-        "energia": 80
+        "energia": 80,
+        "multiplicador": 6.5,
+        "radio": 7.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          1.2,
+          1.3,
+          1.9
+        ],
+        "alcance": 2.6
       }
     },
     {
@@ -138,12 +198,24 @@
       "habilidad": {
         "nombre": "Chispa Soberana",
         "descripcion": "Un corte de fuego en arco que quema a los enemigos.",
-        "enfriamiento_s": 9
+        "enfriamiento_s": 9,
+        "multiplicador": 2.5,
+        "alcance": 4.0
       },
       "gran_poder": {
         "nombre": "Caldera Abierta",
         "descripcion": "Una explosión de fuego que daña mucho en área.",
-        "energia": 70
+        "energia": 70,
+        "multiplicador": 7.0,
+        "radio": 8.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          1.1,
+          1.2,
+          1.8
+        ],
+        "alcance": 2.4
       }
     },
     {
@@ -162,12 +234,24 @@
       "habilidad": {
         "nombre": "Escarcha Tejida",
         "descripcion": "Lanza esquirlas de hielo que ralentizan a los enemigos.",
-        "enfriamiento_s": 10
+        "enfriamiento_s": 10,
+        "multiplicador": 1.8,
+        "alcance": 6.0
       },
       "gran_poder": {
         "nombre": "Aurora Quieta",
         "descripcion": "Congela una zona un momento y la deja frágil.",
-        "energia": 70
+        "energia": 70,
+        "multiplicador": 5.0,
+        "radio": 9.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.8,
+          0.9,
+          1.3
+        ],
+        "alcance": 6.0
       }
     }
   ]

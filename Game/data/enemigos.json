@@ -1,0 +1,357 @@
+{
+  "version_datos": 1,
+  "nota": "Provisional. Cada pareja de enemigos comparte aspecto: una variante da monedas y otra libros.",
+  "enemigos": [
+    {
+      "id": "zarzal_ambar",
+      "nombre": "Zarzal Ámbar",
+      "aspecto": "Guardián de zarzas",
+      "nacion": "lunaria",
+      "elemento": "nature",
+      "drop": "monedas",
+      "nivel_recomendado": 1,
+      "estadisticas_base": {
+        "vida": 180,
+        "ataque": 35,
+        "defensa": 20
+      }
+    },
+    {
+      "id": "zarzal_violeta",
+      "nombre": "Zarzal Violeta",
+      "aspecto": "Guardián de zarzas",
+      "nacion": "lunaria",
+      "elemento": "nature",
+      "drop": "libros",
+      "nivel_recomendado": 1,
+      "estadisticas_base": {
+        "vida": 180,
+        "ataque": 35,
+        "defensa": 20
+      }
+    },
+    {
+      "id": "lirio_ceniza",
+      "nombre": "Lirio Ceniza",
+      "aspecto": "Espíritu de lirio",
+      "nacion": "lunaria",
+      "elemento": "nature",
+      "drop": "monedas",
+      "nivel_recomendado": 1,
+      "estadisticas_base": {
+        "vida": 180,
+        "ataque": 35,
+        "defensa": 20
+      }
+    },
+    {
+      "id": "lirio_alba",
+      "nombre": "Lirio Alba",
+      "aspecto": "Espíritu de lirio",
+      "nacion": "lunaria",
+      "elemento": "nature",
+      "drop": "libros",
+      "nivel_recomendado": 1,
+      "estadisticas_base": {
+        "vida": 180,
+        "ataque": 35,
+        "defensa": 20
+      }
+    },
+    {
+      "id": "asaltante_turquesa",
+      "nombre": "Asaltante Turquesa",
+      "aspecto": "Asaltante de arrecife",
+      "nacion": "marevia",
+      "elemento": "water",
+      "drop": "monedas",
+      "nivel_recomendado": 9,
+      "estadisticas_base": {
+        "vida": 288,
+        "ataque": 56,
+        "defensa": 32
+      }
+    },
+    {
+      "id": "asaltante_indigo",
+      "nombre": "Asaltante Índigo",
+      "aspecto": "Asaltante de arrecife",
+      "nacion": "marevia",
+      "elemento": "water",
+      "drop": "libros",
+      "nivel_recomendado": 9,
+      "estadisticas_base": {
+        "vida": 288,
+        "ataque": 56,
+        "defensa": 32
+      }
+    },
+    {
+      "id": "ancla_cobre",
+      "nombre": "Ancla Cobre",
+      "aspecto": "Constructo de ancla",
+      "nacion": "marevia",
+      "elemento": "water",
+      "drop": "monedas",
+      "nivel_recomendado": 9,
+      "estadisticas_base": {
+        "vida": 288,
+        "ataque": 56,
+        "defensa": 32
+      }
+    },
+    {
+      "id": "ancla_azul",
+      "nombre": "Ancla Azul",
+      "aspecto": "Constructo de ancla",
+      "nacion": "marevia",
+      "elemento": "water",
+      "drop": "libros",
+      "nivel_recomendado": 9,
+      "estadisticas_base": {
+        "vida": 288,
+        "ataque": 56,
+        "defensa": 32
+      }
+    },
+    {
+      "id": "remolino_perla",
+      "nombre": "Remolino Perla",
+      "aspecto": "Espíritu de remolino",
+      "nacion": "zefirra",
+      "elemento": "wind",
+      "drop": "monedas",
+      "nivel_recomendado": 17,
+      "estadisticas_base": {
+        "vida": 396,
+        "ataque": 77,
+        "defensa": 44
+      }
+    },
+    {
+      "id": "remolino_jade",
+      "nombre": "Remolino Jade",
+      "aspecto": "Espíritu de remolino",
+      "nacion": "zefirra",
+      "elemento": "wind",
+      "drop": "libros",
+      "nivel_recomendado": 17,
+      "estadisticas_base": {
+        "vida": 396,
+        "ataque": 77,
+        "defensa": 44
+      }
+    },
+    {
+      "id": "planeador_gris",
+      "nombre": "Planeador Gris",
+      "aspecto": "Asaltante planeador",
+      "nacion": "zefirra",
+      "elemento": "wind",
+      "drop": "monedas",
+      "nivel_recomendado": 17,
+      "estadisticas_base": {
+        "vida": 396,
+        "ataque": 77,
+        "defensa": 44
+      }
+    },
+    {
+      "id": "planeador_lila",
+      "nombre": "Planeador Lila",
+      "aspecto": "Asaltante planeador",
+      "nacion": "zefirra",
+      "elemento": "wind",
+      "drop": "libros",
+      "nivel_recomendado": 17,
+      "estadisticas_base": {
+        "vida": 396,
+        "ataque": 77,
+        "defensa": 44
+      }
+    },
+    {
+      "id": "cantera_ocre",
+      "nombre": "Cantera Ocre",
+      "aspecto": "Constructo de cantera",
+      "nacion": "tectara",
+      "elemento": "earth",
+      "drop": "monedas",
+      "nivel_recomendado": 25,
+      "estadisticas_base": {
+        "vida": 504,
+        "ataque": 98,
+        "defensa": 56
+      }
+    },
+    {
+      "id": "cantera_turmalina",
+      "nombre": "Cantera Turmalina",
+      "aspecto": "Constructo de cantera",
+      "nacion": "tectara",
+      "elemento": "earth",
+      "drop": "libros",
+      "nivel_recomendado": 25,
+      "estadisticas_base": {
+        "vida": 504,
+        "ataque": 98,
+        "defensa": 56
+      }
+    },
+    {
+      "id": "grava_marron",
+      "nombre": "Grava Marrón",
+      "aspecto": "Guardián de grava",
+      "nacion": "tectara",
+      "elemento": "earth",
+      "drop": "monedas",
+      "nivel_recomendado": 25,
+      "estadisticas_base": {
+        "vida": 504,
+        "ataque": 98,
+        "defensa": 56
+      }
+    },
+    {
+      "id": "grava_carmin",
+      "nombre": "Grava Carmín",
+      "aspecto": "Guardián de grava",
+      "nacion": "tectara",
+      "elemento": "earth",
+      "drop": "libros",
+      "nivel_recomendado": 25,
+      "estadisticas_base": {
+        "vida": 504,
+        "ataque": 98,
+        "defensa": 56
+      }
+    },
+    {
+      "id": "ceniza_naranja",
+      "nombre": "Ceniza Naranja",
+      "aspecto": "Espíritu de ceniza",
+      "nacion": "pirakar",
+      "elemento": "fire",
+      "drop": "monedas",
+      "nivel_recomendado": 33,
+      "estadisticas_base": {
+        "vida": 612,
+        "ataque": 119,
+        "defensa": 68
+      }
+    },
+    {
+      "id": "ceniza_rubi",
+      "nombre": "Ceniza Rubí",
+      "aspecto": "Espíritu de ceniza",
+      "nacion": "pirakar",
+      "elemento": "fire",
+      "drop": "libros",
+      "nivel_recomendado": 33,
+      "estadisticas_base": {
+        "vida": 612,
+        "ataque": 119,
+        "defensa": 68
+      }
+    },
+    {
+      "id": "forja_bronce",
+      "nombre": "Forja Bronce",
+      "aspecto": "Constructo de forja",
+      "nacion": "pirakar",
+      "elemento": "fire",
+      "drop": "monedas",
+      "nivel_recomendado": 33,
+      "estadisticas_base": {
+        "vida": 612,
+        "ataque": 119,
+        "defensa": 68
+      }
+    },
+    {
+      "id": "forja_escarlata",
+      "nombre": "Forja Escarlata",
+      "aspecto": "Constructo de forja",
+      "nacion": "pirakar",
+      "elemento": "fire",
+      "drop": "libros",
+      "nivel_recomendado": 33,
+      "estadisticas_base": {
+        "vida": 612,
+        "ataque": 119,
+        "defensa": 68
+      }
+    },
+    {
+      "id": "ventisca_blanca",
+      "nombre": "Ventisca Blanca",
+      "aspecto": "Asaltante de ventisca",
+      "nacion": "hielmark",
+      "elemento": "ice",
+      "drop": "monedas",
+      "nivel_recomendado": 41,
+      "estadisticas_base": {
+        "vida": 720,
+        "ataque": 140,
+        "defensa": 80
+      }
+    },
+    {
+      "id": "ventisca_zafiro",
+      "nombre": "Ventisca Zafiro",
+      "aspecto": "Asaltante de ventisca",
+      "nacion": "hielmark",
+      "elemento": "ice",
+      "drop": "libros",
+      "nivel_recomendado": 41,
+      "estadisticas_base": {
+        "vida": 720,
+        "ataque": 140,
+        "defensa": 80
+      }
+    },
+    {
+      "id": "escarcha_plata",
+      "nombre": "Escarcha Plata",
+      "aspecto": "Espíritu de escarcha",
+      "nacion": "hielmark",
+      "elemento": "ice",
+      "drop": "monedas",
+      "nivel_recomendado": 41,
+      "estadisticas_base": {
+        "vida": 720,
+        "ataque": 140,
+        "defensa": 80
+      }
+    },
+    {
+      "id": "escarcha_violeta",
+      "nombre": "Escarcha Violeta",
+      "aspecto": "Espíritu de escarcha",
+      "nacion": "hielmark",
+      "elemento": "ice",
+      "drop": "libros",
+      "nivel_recomendado": 41,
+      "estadisticas_base": {
+        "vida": 720,
+        "ataque": 140,
+        "defensa": 80
+      }
+    },
+    {
+      "id": "gran_zarza_del_claro",
+      "nombre": "Gran Zarza del Claro",
+      "aspecto": "Jefe de Lunaria",
+      "nacion": "lunaria",
+      "elemento": "nature",
+      "drop": "jefe",
+      "jefe": true,
+      "nivel_recomendado": 6,
+      "estadisticas_base": {
+        "vida": 2400,
+        "ataque": 60,
+        "defensa": 40
+      }
+    }
+  ]
+}

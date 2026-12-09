@@ -8,6 +8,9 @@ const PlayerScript := preload("res://scripts/player/player.gd")
 const CameraRig := preload("res://scripts/player/camera_rig.gd")
 const TouchControls := preload("res://scripts/ui/touch_controls.gd")
 const LumiCompanion := preload("res://scripts/lumi/lumi_companion.gd")
+const PlayerCombat := preload("res://scripts/combat/player_combat.gd")
+const EnemyScript := preload("res://scripts/combat/enemy.gd")
+const CombatHud := preload("res://scripts/ui/combat_hud.gd")
 
 const GRID := 96
 const CELL := 2.0
@@ -15,6 +18,8 @@ const CELL := 2.0
 var player: CharacterBody3D
 var companion: Node3D
 var camera_rig: Node3D
+var combate: Node
+var hud: CanvasLayer
 var _noise := FastNoiseLite.new()
 
 func build(gs) -> void:
@@ -32,22 +37,13 @@ func build(gs) -> void:
 	add_child(ui_layer)
 	var controls: Control = TouchControls.new()
 	ui_layer.add_child(controls)
-	var jump_layer := CanvasLayer.new()
-	jump_layer.layer = 6
-	add_child(jump_layer)
-	var jump := Button.new()
-	jump.text = "Saltar"
-	jump.custom_minimum_size = Vector2(110, 70)
-	jump.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	jump.position = Vector2(-140, -220)
-	jump.pressed.connect(func(): player.jump())
-	jump_layer.add_child(jump)
 	camera_rig = CameraRig.new()
 	add_child(camera_rig)
 	camera_rig.setup(player, controls, float(perfil["far"]))
 	player.controls = controls
 	player.camera_rig = camera_rig
 	_companion()
+	_combate(perfil)
 
 func height_at(x: float, z: float) -> float:
 	var d := Vector2(x, z).length()
@@ -237,3 +233,57 @@ func _companion() -> void:
 	companion.position = player.position + Vector3(1.0, 2.0, 0.0)
 	add_child(companion)
 	companion.target_path = player.get_path()
+
+func _leer_json(ruta: String) -> Dictionary:
+	var f := FileAccess.open(ruta, FileAccess.READ)
+	if f == null:
+		return {}
+	var d = JSON.parse_string(f.get_as_text())
+	return d if d is Dictionary else {}
+
+## Combate de prueba: interfaz, jugador con sus ataques y unos enemigos de Lunaria repartidos por el claro.
+func _combate(perfil: Dictionary) -> void:
+	var cfg := _leer_json("res://data/combate.json")
+	var pjs := _leer_json("res://data/personajes.json")
+	var ens := _leer_json("res://data/enemigos.json")
+	if cfg.is_empty() or pjs.is_empty() or ens.is_empty():
+		push_warning("Faltan datos de combate")
+		return
+	var pj: Dictionary = {}
+	for p in pjs["personajes"]:
+		if p["id"] == "portador":
+			pj = p
+	hud = CombatHud.new()
+	add_child(hud)
+	combate = PlayerCombat.new()
+	add_child(combate)
+	combate.setup(player, pj, cfg, self, camera_rig, perfil)
+	player.combate = combate
+	hud.atacar.connect(combate.atacar)
+	hud.habilidad.connect(combate.habilidad)
+	hud.gran_poder.connect(combate.gran_poder)
+	hud.saltar.connect(player.jump)
+	combate.vida_cambiada.connect(hud.set_vida)
+	combate.energia_cambiada.connect(hud.set_energia)
+	combate.habilidad_enfriando.connect(hud.set_enfriamiento)
+	combate.botin.connect(hud.set_botin)
+	combate.mensaje.connect(hud.mostrar)
+	hud.set_vida(combate.stats.vida, combate.stats.vida_max)
+	hud.set_energia(0.0, combate.stats.energia_max)
+	var lista: Array = []
+	for e in ens["enemigos"]:
+		if e["nacion"] == "lunaria" and not e.get("jefe", false):
+			lista.append(e)
+	for i in 6:
+		var def: Dictionary = lista[i % lista.size()]
+		var ang := TAU * float(i) / 6.0 + 0.4
+		var r := 14.0 + 2.0 * float(i % 3)
+		var x := cos(ang) * r
+		var z := sin(ang) * r
+		var en := CharacterBody3D.new()
+		en.set_script(EnemyScript)
+		add_child(en)
+		var col := Color(str(cfg["elementos"][def["elemento"]]["color"]))
+		en.configurar(def, player, col, cfg["reacciones"])
+		en.global_position = Vector3(x, height_at(x, z) + 1.0, z)
+		combate.registrar_enemigo(en)
