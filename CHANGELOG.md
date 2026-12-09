@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 0.5.0
+- Web de presentacion en `Web/` (vidrio liquido, animaciones y la guia Luma). Cloudflare la sirve en `/`; `/health` sigue en el Worker.
+
 ## 0.4.0
 - Mundo con 6 naciones, una por elemento: datos en `Game/data/naciones.json`, documento `MUNDO.md` y pruebas `Tests/mundo.test.mjs`.
 

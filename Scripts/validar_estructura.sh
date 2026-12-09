@@ -7,7 +7,7 @@ for d in Game/scenes Game/scripts Game/tests Documentation Backend Cloudflare Da
   [ -d "$d" ] || { echo "FALTA carpeta: $d"; fail=1; }
 done
 
-for f in README.md CHANGELOG.md wrangler.jsonc package.json .gitignore Game/project.godot; do
+for f in README.md CHANGELOG.md wrangler.jsonc package.json .gitignore Game/project.godot Web/index.html; do
   [ -f "$f" ] || { echo "FALTA archivo: $f"; fail=1; }
 done
 
