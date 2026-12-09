@@ -1,0 +1,174 @@
+{
+  "version_datos": 1,
+  "nota": "Valores del nivel 1, provisionales y sin equilibrar. Nombres y habilidades originales.",
+  "personajes": [
+    {
+      "id": "portador",
+      "nombre": "Portador del Eclipse (nombre libre)",
+      "elemento": "nature",
+      "arma": "sword",
+      "rol": "protagonista",
+      "nacion": null,
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 1000,
+        "ataque": 26,
+        "defensa": 60
+      },
+      "habilidad": {
+        "nombre": "Destello de Eclipse",
+        "descripcion": "Un corte de luz y sombra que daña al frente y marca al enemigo.",
+        "enfriamiento_s": 8
+      },
+      "gran_poder": {
+        "nombre": "Eclipse Total",
+        "descripcion": "Oscurece la zona un instante y libera una gran explosión de luz.",
+        "energia": 80
+      }
+    },
+    {
+      "id": "selenia_vael",
+      "nombre": "Selenia Vael",
+      "elemento": "nature",
+      "arma": "catalyst",
+      "rol": "sanador",
+      "nacion": "lunaria",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 1050,
+        "ataque": 20,
+        "defensa": 58
+      },
+      "habilidad": {
+        "nombre": "Brote Lunar",
+        "descripcion": "Planta un brote que cura al equipo durante 6 segundos.",
+        "enfriamiento_s": 12
+      },
+      "gran_poder": {
+        "nombre": "Claro de Plata",
+        "descripcion": "Una zona de luz que cura y daña a los enemigos dentro.",
+        "energia": 60
+      }
+    },
+    {
+      "id": "orsolo_marek",
+      "nombre": "Orsolo Marek",
+      "elemento": "water",
+      "arma": "spear",
+      "rol": "apoyo",
+      "nacion": "marevia",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 1150,
+        "ataque": 23,
+        "defensa": 62
+      },
+      "habilidad": {
+        "nombre": "Marea Alta",
+        "descripcion": "Lanza una ola que empuja a los enemigos y los moja.",
+        "enfriamiento_s": 10
+      },
+      "gran_poder": {
+        "nombre": "Ancla Mayor",
+        "descripcion": "Un ancla gigante atrae a los enemigos y los golpea.",
+        "energia": 70
+      }
+    },
+    {
+      "id": "aldara_quinn",
+      "nombre": "Aldara Quinn",
+      "elemento": "wind",
+      "arma": "bow",
+      "rol": "dano a distancia",
+      "nacion": "zefirra",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 950,
+        "ataque": 28,
+        "defensa": 50
+      },
+      "habilidad": {
+        "nombre": "Flecha de Alisio",
+        "descripcion": "Un disparo con viento que atraviesa a varios enemigos.",
+        "enfriamiento_s": 8
+      },
+      "gran_poder": {
+        "nombre": "Tormenta de Plumas",
+        "descripcion": "Lluvia de flechas sobre una zona amplia.",
+        "energia": 60
+      }
+    },
+    {
+      "id": "brogan_tull",
+      "nombre": "Brogan Tull",
+      "elemento": "earth",
+      "arma": "sword",
+      "rol": "escudo y dano",
+      "nacion": "tectara",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 1300,
+        "ataque": 24,
+        "defensa": 74
+      },
+      "habilidad": {
+        "nombre": "Muro de Veta",
+        "descripcion": "Un escudo de roca que absorbe daño del equipo.",
+        "enfriamiento_s": 14
+      },
+      "gran_poder": {
+        "nombre": "Golpe de Cantera",
+        "descripcion": "Un impacto sísmico que daña y aturde alrededor.",
+        "energia": 80
+      }
+    },
+    {
+      "id": "iskra_dorrel",
+      "nombre": "Iskra Dorrel",
+      "elemento": "fire",
+      "arma": "sword",
+      "rol": "dano principal",
+      "nacion": "pirakar",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 1000,
+        "ataque": 30,
+        "defensa": 52
+      },
+      "habilidad": {
+        "nombre": "Chispa Soberana",
+        "descripcion": "Un corte de fuego en arco que quema a los enemigos.",
+        "enfriamiento_s": 9
+      },
+      "gran_poder": {
+        "nombre": "Caldera Abierta",
+        "descripcion": "Una explosión de fuego que daña mucho en área.",
+        "energia": 70
+      }
+    },
+    {
+      "id": "vesna_holt",
+      "nombre": "Vesna Holt",
+      "elemento": "ice",
+      "arma": "catalyst",
+      "rol": "control",
+      "nacion": "hielmark",
+      "rareza": 5,
+      "estadisticas_nivel1": {
+        "vida": 980,
+        "ataque": 22,
+        "defensa": 55
+      },
+      "habilidad": {
+        "nombre": "Escarcha Tejida",
+        "descripcion": "Lanza esquirlas de hielo que ralentizan a los enemigos.",
+        "enfriamiento_s": 10
+      },
+      "gran_poder": {
+        "nombre": "Aurora Quieta",
+        "descripcion": "Congela una zona un momento y la deja frágil.",
+        "energia": 70
+      }
+    }
+  ]
+}

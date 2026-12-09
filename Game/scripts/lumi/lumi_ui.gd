@@ -21,6 +21,8 @@ var _text_label: Label
 var _choices: HBoxContainer
 var _history_box: VBoxContainer
 var _history_scroll: ScrollContainer
+var voz_activada := true      ## Voz del sistema en espanol (TTS de Android). Pendiente: voces grabadas.
+var _voz_id := ""
 var _tick: AudioStreamPlayer
 var _current_id := ""
 var _current_text := ""
@@ -33,7 +35,21 @@ func _ready() -> void:
 	if dialogue.ids().is_empty():
 		dialogue.load_locale("es")
 	history.load_from_disk()
+	_elegir_voz()
 	_build()
+
+func _elegir_voz() -> void:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		return
+	var voces := DisplayServer.tts_get_voices_for_language("es")
+	if not voces.is_empty():
+		_voz_id = voces[0]
+
+func _hablar(texto: String) -> void:
+	if not voz_activada or _voz_id == "":
+		return
+	DisplayServer.tts_stop()
+	DisplayServer.tts_speak(texto, _voz_id, 90, 1.35, 1.05)
 
 func _build() -> void:
 	var root := Control.new()
@@ -126,6 +142,8 @@ func abrir(id: String) -> void:
 	_show_line(id)
 
 func cerrar() -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		DisplayServer.tts_stop()
 	_panel.visible = false
 	_history_scroll.visible = false
 	history.save_to_disk()
@@ -141,6 +159,7 @@ func _show_line(id: String) -> void:
 	_text_label.text = _current_text
 	_text_label.visible_characters = 0
 	history.add(id, _current_text)
+	_hablar(_current_text)
 	_clear_choices()
 	linea_mostrada.emit(id, str(linea.get("emocion", "feliz")), str(linea.get("accion", "")))
 
@@ -172,6 +191,7 @@ func _build_choices() -> void:
 		_add_choice("Continuar", _on_continue)
 	_add_choice("Consejo", _on_advice)
 	_add_choice("Historial", _on_history)
+	_add_choice("Voz: sí" if voz_activada else "Voz: no", _on_voice)
 	_add_choice("Cerrar", cerrar)
 
 func _add_choice(text: String, callback: Callable) -> void:
@@ -192,6 +212,13 @@ func _on_continue() -> void:
 func _on_advice() -> void:
 	var tips := dialogue.advice_ids()
 	_show_line(str(tips.pick_random()) if not tips.is_empty() else "sin_consejos")
+
+func _on_voice() -> void:
+	voz_activada = not voz_activada
+	if not voz_activada and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH):
+		DisplayServer.tts_stop()
+	_clear_choices()
+	_build_choices()
 
 func _on_history() -> void:
 	_history_scroll.visible = not _history_scroll.visible

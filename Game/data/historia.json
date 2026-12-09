@@ -1,0 +1,232 @@
+{
+  "titulo": "El Eclipse Roto",
+  "premisa": "Cada mil años la Luna cruza ante el Corazón del Cielo y el mundo contiene el aliento. Esta vez el eclipse se rompió: la Luna estalló en seis Esquirlas que cayeron en seis naciones, y los elementos enloquecieron. Quien reúna las seis Esquirlas podrá reparar el eclipse. Quien las use mal, dejará el mundo a oscuras para siempre.",
+  "protagonista": "El Portador del Eclipse: una persona joven de Lunaria que despierta con una marca de luna creciente en la mano, la única capaz de sostener una Esquirla sin consumirse. Su nombre lo elige el jugador.",
+  "companera": "Lumi, un espíritu estelar que nació de un fragmento de luz del eclipse y se aferra al Portador. Sabe mucho del mundo, pero no recuerda por qué.",
+  "antagonista": "La Orden del Velo: un grupo que quiere mantener el eclipse roto para gobernar en la penumbra. Su líder aparece en Hielmark y la Torre del Eclipse.",
+  "orden_nacional": [
+    "lunaria",
+    "marevia",
+    "zefirra",
+    "tectara",
+    "pirakar",
+    "hielmark"
+  ],
+  "capitulos": [
+    {
+      "nacion": "lunaria",
+      "titulo": "Capítulo 1: La luz del claro",
+      "misiones": [
+        {
+          "id": "lunaria_01",
+          "titulo": "Despertar en Alba Silente",
+          "resumen": "Lumi te encuentra y te explica la marca de tu mano."
+        },
+        {
+          "id": "lunaria_02",
+          "titulo": "La luz que se apagó en el claro",
+          "resumen": "Las flores dejaron de brillar y el lago espejo está turbio."
+        },
+        {
+          "id": "lunaria_03",
+          "titulo": "Raíces que recuerdan",
+          "resumen": "Los árboles guardan la memoria del último eclipse."
+        },
+        {
+          "id": "lunaria_04",
+          "titulo": "Selenia y la Esquirla del Claro",
+          "resumen": "La Regente confía en ti y te entrega la primera Esquirla."
+        }
+      ]
+    },
+    {
+      "nacion": "marevia",
+      "titulo": "Capítulo 2: La marea inmóvil",
+      "misiones": [
+        {
+          "id": "marevia_01",
+          "titulo": "Llegada a Puerto Nácar",
+          "resumen": "El puerto está parado: las mareas ya no suben ni bajan."
+        },
+        {
+          "id": "marevia_02",
+          "titulo": "Las mareas se detienen",
+          "resumen": "Un faro dañado guarda la pista del origen."
+        },
+        {
+          "id": "marevia_03",
+          "titulo": "El arrecife que canta",
+          "resumen": "El coral enmudeció, y solo tú puedes oírlo de nuevo."
+        },
+        {
+          "id": "marevia_04",
+          "titulo": "Asaltantes de arrecife",
+          "resumen": "Unos saqueadores buscan la Esquirla en las cuevas."
+        },
+        {
+          "id": "marevia_05",
+          "titulo": "Orsolo y la Esquirla de la Marea",
+          "resumen": "El Almirante pone a prueba tu valor."
+        }
+      ]
+    },
+    {
+      "nacion": "zefirra",
+      "titulo": "Capítulo 3: Puentes sin viento",
+      "misiones": [
+        {
+          "id": "zefirra_01",
+          "titulo": "Puentes sin viento",
+          "resumen": "Las corrientes de aire se detuvieron y nadie puede planear."
+        },
+        {
+          "id": "zefirra_02",
+          "titulo": "La veleta antigua",
+          "resumen": "Una veleta olvidada marca el camino a las cumbres."
+        },
+        {
+          "id": "zefirra_03",
+          "titulo": "Cartas entre las nubes",
+          "resumen": "Los mensajeros cuentan lo que vieron caer del cielo."
+        },
+        {
+          "id": "zefirra_04",
+          "titulo": "El remolino hambriento",
+          "resumen": "Un espíritu del viento se llevó la corriente."
+        },
+        {
+          "id": "zefirra_05",
+          "titulo": "Aldara y la Esquirla de los Alisios",
+          "resumen": "La Voz de los Alisios te enseña a volar con el viento."
+        }
+      ]
+    },
+    {
+      "nacion": "tectara",
+      "titulo": "Capítulo 4: Bajo la roca",
+      "misiones": [
+        {
+          "id": "tectara_01",
+          "titulo": "Bajando a la Forja Geoda",
+          "resumen": "La ciudad de roca guarda un secreto en lo profundo."
+        },
+        {
+          "id": "tectara_02",
+          "titulo": "Cristales que cantan",
+          "resumen": "Los cristales reaccionan a tu marca."
+        },
+        {
+          "id": "tectara_03",
+          "titulo": "El eco del cañón rojo",
+          "resumen": "Algo responde desde el fondo del cañón."
+        },
+        {
+          "id": "tectara_04",
+          "titulo": "La mina cerrada",
+          "resumen": "Una mina sellada tiene señales de la Orden del Velo."
+        },
+        {
+          "id": "tectara_05",
+          "titulo": "Constructos de cantera",
+          "resumen": "Las máquinas de la cantera ya no obedecen."
+        },
+        {
+          "id": "tectara_06",
+          "titulo": "El sello de la veta",
+          "resumen": "Un sello antiguo debe romperse con cuidado."
+        },
+        {
+          "id": "tectara_07",
+          "titulo": "Un derrumbe sospechoso",
+          "resumen": "Alguien provocó el derrumbe a propósito."
+        },
+        {
+          "id": "tectara_08",
+          "titulo": "Brogan y la Esquirla de la Veta",
+          "resumen": "El Maestro de la Veta cede su Esquirla tras un duelo honesto."
+        }
+      ]
+    },
+    {
+      "nacion": "pirakar",
+      "titulo": "Capítulo 5: Brasas",
+      "misiones": [
+        {
+          "id": "pirakar_01",
+          "titulo": "Ceniza sobre Brasa Alta",
+          "resumen": "La ciudad vive bajo una nube de ceniza."
+        },
+        {
+          "id": "pirakar_02",
+          "titulo": "El río que se enciende",
+          "resumen": "La lava cambió de curso y amenaza los barrios bajos."
+        },
+        {
+          "id": "pirakar_03",
+          "titulo": "La forja apagada",
+          "resumen": "La gran forja dejó de arder por primera vez."
+        },
+        {
+          "id": "pirakar_04",
+          "titulo": "Espíritus de ceniza",
+          "resumen": "Seres de ceniza vagan por las calles."
+        },
+        {
+          "id": "pirakar_05",
+          "titulo": "El torneo de la caldera",
+          "resumen": "Para ver a la Soberana debes ganar el torneo."
+        },
+        {
+          "id": "pirakar_06",
+          "titulo": "Obsidiana robada",
+          "resumen": "La Orden del Velo robó el corazón de obsidiana."
+        },
+        {
+          "id": "pirakar_07",
+          "titulo": "Noche de fuego",
+          "resumen": "La ciudad se enciende y defiende sus calles."
+        },
+        {
+          "id": "pirakar_08",
+          "titulo": "Iskra y la Esquirla de la Caldera",
+          "resumen": "La Soberana te entrega la Esquirla y se une a tu viaje."
+        }
+      ]
+    },
+    {
+      "nacion": "hielmark",
+      "titulo": "Capítulo 6: Auroras heladas",
+      "misiones": [
+        {
+          "id": "hielmark_01",
+          "titulo": "Cumbres sin aurora",
+          "resumen": "Las auroras se apagaron y el frío es más duro."
+        },
+        {
+          "id": "hielmark_02",
+          "titulo": "La cueva azul",
+          "resumen": "Una cueva de hielo guarda un recuerdo de Lumi."
+        },
+        {
+          "id": "hielmark_03",
+          "titulo": "Ventisca en el fiordo",
+          "resumen": "Una tormenta cierra el único camino."
+        },
+        {
+          "id": "hielmark_04",
+          "titulo": "El silencio del glaciar",
+          "resumen": "El glaciar crujió y calló: la Orden del Velo está cerca."
+        },
+        {
+          "id": "hielmark_05",
+          "titulo": "Vesna y la Esquirla del Glaciar",
+          "resumen": "La Guardiana te entrega la sexta Esquirla."
+        }
+      ]
+    }
+  ],
+  "epilogo": {
+    "titulo": "Epílogo: La Torre del Eclipse",
+    "resumen": "Con las seis Esquirlas, el Portador sube a la Torre del Eclipse y se enfrenta a la Orden del Velo. Lumi descubre quién es en realidad. El eclipse puede repararse, pero algo debe ocupar su centro."
+  }
+}

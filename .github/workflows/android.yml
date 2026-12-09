@@ -1,0 +1,36 @@
+name: Android (APK de prueba)
+
+# Se ejecuta a mano: Actions > Android (APK de prueba) > Run workflow.
+# SIN VERIFICAR hasta que corra una vez. El APK sale firmado con la clave de depuracion de la imagen godot-ci.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar plantillas y ajustes de Godot
+        run: |
+          mkdir -v -p ~/.local/share/godot/export_templates ~/.config/godot
+          cp -r /root/.local/share/godot/export_templates/4.7.2.stable ~/.local/share/godot/export_templates/ || true
+          cp /root/.config/godot/editor_settings-4*.tres ~/.config/godot/ || true
+          echo "--- plantillas"; ls ~/.local/share/godot/export_templates/ || true
+          echo "--- clave de depuracion"; ls -l /root/debug.keystore || true
+          echo "--- ajustes"; cat ~/.config/godot/editor_settings-4*.tres || true
+      - name: Exportar APK
+        run: |
+          mkdir -v -p build/android
+          godot --headless --path Game --import || true
+          godot --headless --path Game --export-debug "Android" "$GITHUB_WORKSPACE/build/android/MobileEclypseLunar.apk"
+          ls -l build/android
+      - name: Comprobar que existe el APK
+        run: test -s build/android/MobileEclypseLunar.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobileEclypseLunar-APK-de-prueba
+          path: build/android/MobileEclypseLunar.apk

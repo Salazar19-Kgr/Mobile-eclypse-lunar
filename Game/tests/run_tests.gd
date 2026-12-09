@@ -6,6 +6,7 @@ const GraphicsSettings := preload("res://scripts/settings/graphics_settings.gd")
 const Emotions := preload("res://scripts/lumi/lumi_emotions.gd")
 const Dialogue := preload("res://scripts/lumi/lumi_dialogue.gd")
 const History := preload("res://scripts/lumi/lumi_history.gd")
+const QualityProfile := preload("res://scripts/settings/quality_profile.gd")
 
 var _fallos := 0
 var _total := 0
@@ -39,6 +40,7 @@ func _init() -> void:
 	gs2.load_from_disk(ruta)
 	_check("cargar ajustes", gs2.quality == "medium" and gs2.fps_limit == 60)
 	_pruebas_lumi()
+	_pruebas_mundo()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -63,3 +65,17 @@ func _pruebas_lumi() -> void:
 	var h2 := History.new()
 	h2.load_from_disk("user://test_hist.json")
 	_check("historial recuperado", h2.entries.size() == 50)
+
+func _pruebas_mundo() -> void:
+	for q in GraphicsSettings.QUALITIES:
+		_check("perfil de calidad %s completo" % q, QualityProfile.PERFILES.has(q) and QualityProfile.for_quality(q).has_all(["shadows", "msaa", "glow", "trees", "far"]))
+	_check("calidad baja sin sombras ni brillo", not QualityProfile.for_quality("low")["shadows"] and not QualityProfile.for_quality("low")["glow"])
+	_check("mas calidad, mas arboles", QualityProfile.for_quality("high")["trees"] > QualityProfile.for_quality("low")["trees"])
+	_check("calidad desconocida usa la baja", QualityProfile.for_quality("zzz") == QualityProfile.for_quality("low"))
+	var scripts := [
+		"res://scripts/main.gd", "res://scripts/world/prototype_world.gd", "res://scripts/player/player.gd",
+		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
+		"res://scripts/lumi/lumi_ui.gd"]
+	for sp in scripts:
+		_check("el script carga sin errores: " + sp, load(sp) != null)
+	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))

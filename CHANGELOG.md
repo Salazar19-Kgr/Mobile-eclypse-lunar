@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.7.0
+- Mundo jugable de prueba de Lunaria construido por codigo: terreno, cielo, agua, arboles, jugador, camara en tercera persona y controles tactiles. Shader toon propio. Calidad grafica por perfiles.
+- Voz de Lumi en espanol con la voz del sistema (TTS), activable.
+- Personajes (`personajes.json`), historia "El Eclipse Roto" (`historia.json`, 35 misiones) y documento `HISTORIA.md`.
+- Preset de exportacion Android y flujo manual `android.yml` que genera un APK de prueba. Sin verificar hasta que corra.
+
 ## 0.6.0
 - Compañera Lumi: expresiones y acciones, dialogos traducibles (es), historial, acompañante flotante e interfaz (`Game/scripts/lumi/`), retrato y referencia de arte. Falta el arte por capas y probar en Godot; ver `Documentation/LUMI.md`.
 
