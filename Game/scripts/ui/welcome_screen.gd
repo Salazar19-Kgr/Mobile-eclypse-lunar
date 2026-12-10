@@ -25,13 +25,13 @@ func configurar(personajes: Array, armas: Dictionary, regalo: Dictionary, elemen
 	_armas = armas
 	_regalo = regalo
 	_elementos = elementos
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var fondo := ColorRect.new()
 	fondo.color = Color(0.03, 0.04, 0.12)
-	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	var margen := MarginContainer.new()
-	margen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	margen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right", "top", "bottom"]:
 		margen.add_theme_constant_override("margin_" + lado, 28)
 	add_child(margen)

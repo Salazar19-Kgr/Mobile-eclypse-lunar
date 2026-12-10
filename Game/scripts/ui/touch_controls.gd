@@ -12,7 +12,7 @@ var _origin := Vector2.ZERO
 var _knob := Vector2.ZERO
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 ## Devuelve y borra el giro acumulado desde la ultima llamada.

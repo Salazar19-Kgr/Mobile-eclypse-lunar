@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 0.14.3
+- Arreglo del titulo en el APK: las pantallas a pantalla completa ahora toman el tamano real (antes quedaban con tamano 0 y se veian cortadas y sin fondo).
+
 ## 0.14.2
 - Primer APK de prueba generado por CI. La web enlaza la descarga directa.
 

@@ -15,7 +15,7 @@ func _ready() -> void:
 	layer = 100
 	var bg := ColorRect.new()
 	bg.color = Color("050a22")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)

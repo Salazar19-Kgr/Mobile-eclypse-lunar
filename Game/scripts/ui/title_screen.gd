@@ -23,7 +23,7 @@ var _btn_nuevo: Button
 
 func configurar(hay_guardado: bool) -> void:
 	_hay_guardado = hay_guardado
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	for k in 90:

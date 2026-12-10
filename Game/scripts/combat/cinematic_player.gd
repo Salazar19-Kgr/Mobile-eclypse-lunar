@@ -21,9 +21,9 @@ func reproducir(mundo: Node, rig: Node3D, color: Color, titulo: String, liberar:
 	barra_a.offset_bottom = 0.0
 	barra_b.offset_top = 0.0
 	var tinte := _rect(capa, Color(color.r, color.g, color.b, 0.0))
-	tinte.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tinte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var flash := _rect(capa, Color(1, 1, 1, 0.0))
-	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var tit := Label.new()
 	tit.text = titulo
 	tit.set_anchors_preset(Control.PRESET_CENTER)
