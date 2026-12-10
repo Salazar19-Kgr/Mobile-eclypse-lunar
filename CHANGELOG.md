@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 0.14.2
+- Primer APK de prueba generado por CI. La web enlaza la descarga directa.
+
 ## 0.14.1
 - Android: activada la compresion de texturas ETC2/ASTC que exige la exportacion del APK.
 
