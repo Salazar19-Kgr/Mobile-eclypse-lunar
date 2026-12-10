@@ -42,7 +42,7 @@ static func anillo(padre: Node, pos: Vector3, color: Color, radio: float, _perfi
 	padre.add_child(mi)
 	mi.global_position = pos
 	var tw := mi.create_tween().set_parallel(true)
-	tw.tween_property(mi, "scale", Vector3.ONE * radius, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(mi, "scale", Vector3.ONE * radio, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(mat, "albedo_color:a", 0.0, dur)
 	tw.chain().tween_callback(mi.queue_free)
 

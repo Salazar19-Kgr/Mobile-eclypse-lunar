@@ -26,9 +26,18 @@ jobs:
       - name: Exportar APK
         run: |
           mkdir -v -p build/android
-          godot --headless --path Game --import || true
+          godot --headless --path Game --import 2>&1 | tee build/import.log
+          godot --headless --path Game --editor --quit 2>&1 | tee build/script-check.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Compile Error:|Failed to load script" build/import.log build/script-check.log; then
+            echo "ERROR: Godot encontró errores de scripts. Se cancela la exportación."
+            exit 1
+          fi
           godot --headless --path Game --export-debug "Android" "$GITHUB_WORKSPACE/build/android/MobileEclypseLunar.apk"
-          ls -l build/android
+          unzip -t build/android/MobileEclypseLunar.apk >/dev/null
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose build/android/MobileEclypseLunar.apk
+          ls -lh build/android
       - name: Comprobar que existe el APK
         run: test -s build/android/MobileEclypseLunar.apk
       - uses: actions/upload-artifact@v4
