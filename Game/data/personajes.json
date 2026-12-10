@@ -1,6 +1,6 @@
 {
   "version_datos": 1,
-  "nota": "Valores del nivel 1, provisionales y sin equilibrar. Nombres y habilidades originales.",
+  "nota": "Valores del nivel 1, provisionales y sin equilibrar. Nombres y habilidades originales. Reglas de combate: la habilidad es fisica y carga el gran poder; el gran poder es la habilidad elemental.",
   "personajes": [
     {
       "id": "portador",

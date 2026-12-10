@@ -57,3 +57,85 @@ test('todos los personajes tienen kit de combate completo', () => {
     assert.ok(p.gran_poder.multiplicador > p.habilidad.multiplicador && p.gran_poder.radio > 0 && p.gran_poder.energia > 0, p.id);
   }
 });
+
+test('el equipo de prueba tiene 4 elementos distintos y permite reacciones', () => {
+  const ids = ['portador', 'orsolo_marek', 'iskra_dorrel', 'aldara_quinn'];
+  const equipo = ids.map((id) => personajes.find((p) => p.id === id));
+  assert.ok(equipo.every(Boolean));
+  const elementos = equipo.map((p) => p.elemento);
+  assert.equal(new Set(elementos).size, 4);
+  const parejas = new Set(combate.reacciones.map((r) => [...r.elementos].sort().join('+')));
+  let posibles = 0;
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++)
+    if (parejas.has([elementos[i], elementos[j]].sort().join('+'))) posibles++;
+  assert.equal(posibles, 6);
+});
+
+test('la habilidad carga el gran poder y la carga alcanza para usarlo', () => {
+  const carga = combate.constantes.energia_por_habilidad;
+  assert.ok(carga > 0);
+  assert.equal(combate.constantes.energia_por_golpe, 0);
+  for (const p of personajes) {
+    const usos = Math.ceil(p.gran_poder.energia / carga);
+    assert.ok(usos >= 2 && usos <= 5, `${p.id}: ${usos} usos de habilidad para cargar`);
+  }
+});
+
+test('cada arma tiene modelo', () => {
+  const conocidas = ['sword', 'spear', 'bow', 'catalyst'];
+  for (const p of personajes) assert.ok(conocidas.includes(p.arma), p.id);
+});
+
+const prog = leer('progresion.json');
+const voces = leer('audio/voces_es.json').personajes;
+
+test('progresion: tope por rango llega exactamente a 100', () => {
+  const rangoMax = Math.ceil(prog.nivel_maximo / prog.niveles_por_rango) - 1;
+  assert.equal(Math.min(prog.nivel_maximo, prog.niveles_por_rango * (rangoMax + 1)), 100);
+  assert.equal(prog.nivel_maximo, 100);
+});
+
+test('progresion: los niveles de las naciones suben sin huecos hasta 100', () => {
+  const orden = naciones.mundo.orden_progresion;
+  let previoMax = 0;
+  for (const id of orden) {
+    const n = prog.naciones[id];
+    assert.ok(n, id);
+    assert.ok(n.nivel_min <= n.nivel_max && n.nivel_min >= 1 && n.nivel_max <= 100, id);
+    assert.ok(n.nivel_min <= previoMax + 1, `hueco antes de ${id}`);
+    assert.ok(n.nivel_max > previoMax, id);
+    assert.ok(n.enemigos >= 1, id);
+    previoMax = n.nivel_max;
+  }
+  assert.equal(previoMax, 100);
+});
+
+test('progresion: mas enemigos conforme avanzan las naciones y reaparicion de 2 horas', () => {
+  const cant = naciones.mundo.orden_progresion.map((id) => prog.naciones[id].enemigos);
+  for (let i = 1; i < cant.length; i++) assert.ok(cant[i] >= cant[i - 1]);
+  assert.equal(prog.reaparicion_s, 7200);
+  assert.ok(prog.reaparicion_jefe_s > prog.reaparicion_s);
+});
+
+test('voces: cada personaje tiene todas las lineas', () => {
+  const lineas = ['ataque', 'habilidad', 'gran_poder', 'dano', 'cae', 'victoria', 'cambio', 'nivel'];
+  for (const p of personajes) {
+    assert.ok(voces[p.id], p.id);
+    for (const l of lineas) {
+      assert.ok(Array.isArray(voces[p.id][l]) && voces[p.id][l].length >= 1, `${p.id}.${l}`);
+      for (const t of voces[p.id][l]) assert.ok(typeof t === 'string' && t.length > 2);
+    }
+  }
+});
+
+test('cada nacion tiene tema visual completo y distinto', () => {
+  const claves = ['semilla', 'arena', 'bajo', 'alto', 'roca', 'cielo_alto', 'horizonte', 'niebla', 'agua', 'hojas', 'troncos'];
+  const vistos = new Set();
+  for (const id of naciones.mundo.orden_progresion) {
+    const t = prog.naciones[id].tema;
+    for (const k of claves) assert.ok(t[k] !== undefined, `${id}.${k}`);
+    for (const k of claves.slice(1)) assert.match(t[k], /^#[0-9a-f]{6}$/i, `${id}.${k}`);
+    vistos.add(t.bajo + t.cielo_alto);
+  }
+  assert.equal(vistos.size, 6);
+});

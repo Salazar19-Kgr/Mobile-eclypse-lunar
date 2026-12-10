@@ -2,7 +2,7 @@ extends RefCounted
 ## Estado de combate de un personaje o enemigo: vida, energia, escudo y el elemento que lleva encima (aura).
 
 const CombatMath := preload("res://scripts/combat/combat_math.gd")
-const DURACION_AURA := 8.0
+const DURACION_AURA := 10.0
 
 var nombre := ""
 var nivel := 1

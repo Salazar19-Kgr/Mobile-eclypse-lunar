@@ -1,0 +1,155 @@
+extends Control
+## Pantalla de titulo: Continuar / Nuevo viaje, nombre del Portador y prologo. Emite elegido({"nuevo": bool, "nombre": String}).
+
+signal elegido(opcion)
+
+const COLORES := [Color("3fb8ff"), Color("9fe8ff"), Color("ff6b4a"), Color("7dffc8"), Color("e0a85c"), Color("8fe35c")]
+const PROLOGO := [
+	"Cada mil años la Luna cruza ante el Corazón del Cielo, y el mundo contiene el aliento.",
+	"Esta vez el eclipse se rompió. La Luna estalló en seis Esquirlas que cayeron en seis naciones.",
+	"Los elementos enloquecieron. Y tú despiertas en Lunaria con una marca de luna creciente en la mano.",
+	"Alguien te espera: una pequeña luz que dice conocerte."]
+
+var _t := 0.0
+var _estrellas := PackedVector2Array()
+var _hay_guardado := false
+var _confirmar := false
+var _fase := "menu"
+var _i := 0
+var _panel: VBoxContainer
+var _texto: Label
+var _nombre: LineEdit
+var _btn_nuevo: Button
+
+func configurar(hay_guardado: bool) -> void:
+	_hay_guardado = hay_guardado
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for k in 90:
+		_estrellas.append(Vector2(rng.randf(), rng.randf()))
+	var titulo := Label.new()
+	titulo.text = "MOBILE ECLYPSE LUNAR"
+	titulo.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	titulo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	titulo.offset_top = 40.0
+	titulo.add_theme_font_size_override("font_size", 44)
+	titulo.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8))
+	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.15, 0.4))
+	titulo.add_theme_constant_override("outline_size", 10)
+	add_child(titulo)
+	var sub := Label.new()
+	sub.text = "KRYPTON ECOSYSTEM"
+	sub.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	sub.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	sub.offset_top = 100.0
+	sub.modulate = Color(0.75, 0.85, 1.0, 0.8)
+	add_child(sub)
+	_panel = VBoxContainer.new()
+	_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_panel.offset_left = -170.0
+	_panel.offset_right = 170.0
+	_panel.offset_top = -280.0
+	_panel.offset_bottom = -50.0
+	_panel.add_theme_constant_override("separation", 14)
+	add_child(_panel)
+	_texto = Label.new()
+	_texto.set_anchors_preset(Control.PRESET_CENTER)
+	_texto.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_texto.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_texto.custom_minimum_size = Vector2(520, 0)
+	_texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_texto.add_theme_font_size_override("font_size", 26)
+	_texto.modulate.a = 0.0
+	add_child(_texto)
+	_menu()
+
+func _boton(texto: String, accion: Callable) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.custom_minimum_size = Vector2(0, 64)
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(accion)
+	_panel.add_child(b)
+	return b
+
+func _limpiar() -> void:
+	for c in _panel.get_children():
+		c.queue_free()
+
+func _menu() -> void:
+	_fase = "menu"
+	_limpiar()
+	if _hay_guardado:
+		_boton("Continuar", func() -> void: elegido.emit({"nuevo": false, "nombre": ""}))
+	_btn_nuevo = _boton("Nuevo viaje", _nuevo)
+
+func _nuevo() -> void:
+	if _hay_guardado and not _confirmar:
+		_confirmar = true
+		_btn_nuevo.text = "Toca otra vez: se borra tu progreso"
+		return
+	_limpiar()
+	_fase = "nombre"
+	_nombre = LineEdit.new()
+	_nombre.placeholder_text = "Tu nombre"
+	_nombre.text = "Portador"
+	_nombre.max_length = 16
+	_nombre.custom_minimum_size = Vector2(0, 60)
+	_nombre.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_panel.add_child(_nombre)
+	_boton("Comenzar", _prologo)
+
+func _prologo() -> void:
+	_fase = "prologo"
+	_i = 0
+	_limpiar()
+	_mostrar_linea()
+
+func _mostrar_linea() -> void:
+	_texto.text = PROLOGO[_i] + "\n\n(toca para continuar)"
+	_texto.modulate.a = 0.0
+	create_tween().tween_property(_texto, "modulate:a", 1.0, 0.8)
+
+func _gui_input(event: InputEvent) -> void:
+	if _fase != "prologo":
+		return
+	if event is InputEventMouseButton and event.pressed:
+		_i += 1
+		if _i >= PROLOGO.size():
+			var nombre := _nombre.text.strip_edges()
+			if nombre == "":
+				nombre = "Portador"
+			_fase = "fin"
+			elegido.emit({"nuevo": true, "nombre": nombre})
+		else:
+			_mostrar_linea()
+
+func _process(delta: float) -> void:
+	_t += delta
+	queue_redraw()
+
+func _draw() -> void:
+	var tam := get_size()
+	var bandas := 16
+	for k in bandas:
+		var f := float(k) / bandas
+		draw_rect(Rect2(0.0, tam.y * f, tam.x, tam.y / bandas + 1.0), Color(0.02, 0.03, 0.1).lerp(Color(0.12, 0.1, 0.3), f))
+	for e in _estrellas:
+		var a := 0.4 + 0.4 * sin(_t * 2.0 + e.x * 40.0)
+		draw_circle(Vector2(e.x * tam.x, e.y * tam.y * 0.75), 1.5, Color(1, 1, 1, a))
+	var c := Vector2(tam.x * 0.5, tam.y * 0.38)
+	var r := minf(tam.x, tam.y) * 0.17
+	for k in 6:
+		draw_arc(c, r * (1.0 + 0.03 * k), 0.0, TAU, 64, Color(1.0, 0.9, 0.6, 0.28 - 0.04 * k), 3.0 + 2.0 * k)
+	draw_circle(c, r, Color(0.02, 0.03, 0.08))
+	draw_arc(c, r, 0.0, TAU, 64, Color(0.9, 0.95, 1.0, 0.9), 3.0)
+	for k in 6:
+		var ang := _t * 0.15 + k * TAU / 6.0
+		var p := c + Vector2(cos(ang), sin(ang)) * r * 1.7
+		var u := Vector2(cos(ang), sin(ang))
+		var v := Vector2(-u.y, u.x)
+		draw_colored_polygon(PackedVector2Array([p + u * 14.0, p + v * 8.0, p - u * 10.0, p - v * 8.0]), COLORES[k])

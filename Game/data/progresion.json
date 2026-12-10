@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "nota": "Provisional sin equilibrar. Todo se puede cambiar aqui sin tocar el codigo.",
+  "nivel_maximo": 100,
+  "niveles_por_rango": 8,
+  "crecimiento_nivel": 0.065,
+  "bono_rango": 0.04,
+  "xp_base": 40,
+  "xp_exponente": 1.35,
+  "xp_kill_base": 10,
+  "xp_kill_por_nivel": 4,
+  "xp_por_libro": 50,
+  "costo_rango": 6,
+  "monedas_base": 2,
+  "reaparicion_s": 7200,
+  "reaparicion_jefe_s": 86400,
+  "modo_prueba": true,
+  "prueba_reaparicion_s": 90,
+  "naciones": {
+    "lunaria": {
+      "nivel_min": 1,
+      "nivel_max": 16,
+      "enemigos": 8,
+      "tema": {
+        "semilla": 7,
+        "arena": "#dbc78c",
+        "bajo": "#57a84d",
+        "alto": "#80bf5c",
+        "roca": "#949ba8",
+        "cielo_alto": "#2a5db8",
+        "horizonte": "#a9d4ff",
+        "niebla": "#bfdcff",
+        "agua": "#40a0f2",
+        "hojas": "#338f47",
+        "troncos": "#734d33"
+      }
+    },
+    "marevia": {
+      "nivel_min": 14,
+      "nivel_max": 32,
+      "enemigos": 10,
+      "tema": {
+        "semilla": 13,
+        "arena": "#efe3b8",
+        "bajo": "#3fa58f",
+        "alto": "#6cc7a8",
+        "roca": "#8fa9b8",
+        "cielo_alto": "#1f6fb5",
+        "horizonte": "#9fe0f0",
+        "niebla": "#b5ecf5",
+        "agua": "#2ec4e8",
+        "hojas": "#2a9d8f",
+        "troncos": "#6b5a45"
+      }
+    },
+    "zefirra": {
+      "nivel_min": 30,
+      "nivel_max": 48,
+      "enemigos": 12,
+      "tema": {
+        "semilla": 21,
+        "arena": "#e8dca0",
+        "bajo": "#a8c95a",
+        "alto": "#cfe08a",
+        "roca": "#b9c2b0",
+        "cielo_alto": "#4a8fd8",
+        "horizonte": "#e0f5e0",
+        "niebla": "#e6f7e8",
+        "agua": "#5cc8c0",
+        "hojas": "#9fd87a",
+        "troncos": "#8a7a55"
+      }
+    },
+    "tectara": {
+      "nivel_min": 46,
+      "nivel_max": 64,
+      "enemigos": 12,
+      "tema": {
+        "semilla": 34,
+        "arena": "#c9a064",
+        "bajo": "#b0803f",
+        "alto": "#d19a52",
+        "roca": "#8a6a50",
+        "cielo_alto": "#8a5a3a",
+        "horizonte": "#e8c08a",
+        "niebla": "#e8c9a0",
+        "agua": "#8a7a5a",
+        "hojas": "#7a8a3a",
+        "troncos": "#5a3f2a"
+      }
+    },
+    "pirakar": {
+      "nivel_min": 62,
+      "nivel_max": 82,
+      "enemigos": 14,
+      "tema": {
+        "semilla": 55,
+        "arena": "#3a2a28",
+        "bajo": "#4a2a24",
+        "alto": "#7a3a2a",
+        "roca": "#2a2224",
+        "cielo_alto": "#3a0f10",
+        "horizonte": "#e0603a",
+        "niebla": "#8a3a28",
+        "agua": "#ff6a2a",
+        "hojas": "#5a2a1a",
+        "troncos": "#2a1a14"
+      }
+    },
+    "hielmark": {
+      "nivel_min": 80,
+      "nivel_max": 100,
+      "enemigos": 16,
+      "tema": {
+        "semilla": 89,
+        "arena": "#e6f2f8",
+        "bajo": "#c8dff0",
+        "alto": "#eaf6ff",
+        "roca": "#8aa6c0",
+        "cielo_alto": "#6a9ad8",
+        "horizonte": "#e4f4ff",
+        "niebla": "#e8f6ff",
+        "agua": "#a8dcf0",
+        "hojas": "#9ac8e0",
+        "troncos": "#7a8aa0"
+      }
+    }
+  }
+}

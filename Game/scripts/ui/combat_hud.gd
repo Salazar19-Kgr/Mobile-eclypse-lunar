@@ -5,6 +5,10 @@ signal atacar
 signal habilidad
 signal gran_poder
 signal saltar
+signal cambiar(indice)
+signal ascender
+signal libros
+signal viajar(nacion_id)
 
 var _vida: ProgressBar
 var _energia: ProgressBar
@@ -12,7 +16,12 @@ var _botin: Label
 var _msg: Label
 var _b_hab: Button
 var _b_gp: Button
-var _energia_llena := false
+var _equipo: Array = []
+var _nivel: Label
+var _b_asc: Button
+var _viaje: VBoxContainer
+var _viaje_btns := {}
+var _nivel_prom := 1.0
 
 func _ready() -> void:
 	layer = 6
@@ -33,6 +42,18 @@ func _ready() -> void:
 	_msg.add_theme_font_size_override("font_size", 26)
 	_msg.modulate.a = 0.0
 	add_child(_msg)
+	_nivel = Label.new()
+	_nivel.position = Vector2(290, 18)
+	_nivel.add_theme_font_size_override("font_size", 18)
+	add_child(_nivel)
+	_b_asc = _arriba("Ascender", 52.0)
+	_b_asc.button_down.connect(func() -> void: ascender.emit())
+	var b_viaje := _arriba("Viajar", 144.0)
+	b_viaje.button_down.connect(func() -> void:
+		if _viaje != null:
+			_viaje.visible = not _viaje.visible)
+	var b_lib := _arriba("Usar libros", 98.0)
+	b_lib.button_down.connect(func() -> void: libros.emit())
 	var atk := _boton("Atacar", Vector2(120, 120), 40.0, 40.0)
 	atk.button_down.connect(func() -> void: atacar.emit())
 	_b_hab = _boton("Habilidad", Vector2(90, 90), 180.0, 50.0)
@@ -90,3 +111,77 @@ func mostrar(texto: String) -> void:
 	var tw := create_tween()
 	tw.tween_interval(1.6)
 	tw.tween_property(_msg, "modulate:a", 0.0, 0.5)
+
+## Fila de personajes del equipo (arriba a la izquierda). Tocar uno lo pone en juego.
+func crear_equipo(nombres: Array, colores: Array) -> void:
+	for i in nombres.size():
+		var b := Button.new()
+		b.text = str(nombres[i]).split(" ")[0]
+		b.position = Vector2(20, 90 + i * 80)
+		b.size = Vector2(110, 72)
+		b.focus_mode = Control.FOCUS_NONE
+		b.self_modulate = colores[i]
+		var idx := i
+		b.button_down.connect(func() -> void: cambiar.emit(idx))
+		add_child(b)
+		_equipo.append(b)
+
+func set_miembro(i: int, vida_frac: float, energia_frac: float, vivo: bool) -> void:
+	if i >= _equipo.size():
+		return
+	var b: Button = _equipo[i]
+	var nombre := b.text.split("\n")[0]
+	b.text = "%s\nVida %d%%  E %d%%" % [nombre, int(vida_frac * 100.0), int(energia_frac * 100.0)]
+	b.disabled = not vivo
+
+func marcar_activo(i: int) -> void:
+	for j in _equipo.size():
+		_equipo[j].modulate = Color(1, 1, 1, 1) if j == i else Color(0.6, 0.6, 0.6, 0.85)
+
+func _arriba(texto: String, y: float) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	b.offset_left = -160.0
+	b.offset_right = -20.0
+	b.offset_top = y
+	b.offset_bottom = y + 40.0
+	b.focus_mode = Control.FOCUS_NONE
+	add_child(b)
+	return b
+
+func set_progreso(nombre: String, nivel: int, rango: int, xp: int, xp_sig: int, tope: int, costo: int) -> void:
+	_nivel.text = "%s  Nv %d/%d  Rango %d\nXP %d/%d" % [nombre, nivel, tope, rango, xp, xp_sig]
+	_b_asc.text = "Ascender (%d)" % costo
+
+## Lista de naciones para viajar. Se desbloquean al llegar al nivel minimo de cada una.
+func crear_viaje(naciones: Array, actual: String) -> void:
+	_viaje = VBoxContainer.new()
+	_viaje.set_anchors_preset(Control.PRESET_CENTER)
+	_viaje.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_viaje.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_viaje.visible = false
+	add_child(_viaje)
+	for n in naciones:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(260, 56)
+		b.focus_mode = Control.FOCUS_NONE
+		var id: String = str(n["id"])
+		b.set_meta("nombre", str(n["nombre"]))
+		b.set_meta("nivel_min", int(n["nivel_min"]))
+		b.set_meta("actual", id == actual)
+		b.button_down.connect(func() -> void:
+			_viaje.visible = false
+			viajar.emit(id))
+		_viaje.add_child(b)
+		_viaje_btns[id] = b
+	set_nivel_prom(_nivel_prom)
+
+func set_nivel_prom(n: float) -> void:
+	_nivel_prom = n
+	for id in _viaje_btns:
+		var b: Button = _viaje_btns[id]
+		var req: int = b.get_meta("nivel_min")
+		var abierta := n >= float(req) - 0.001
+		b.disabled = not abierta or bool(b.get_meta("actual"))
+		b.text = "%s%s" % [b.get_meta("nombre"), " (aquí)" if b.get_meta("actual") else ("" if abierta else "  - nivel %d" % req)]

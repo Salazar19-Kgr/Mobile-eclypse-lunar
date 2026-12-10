@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "locale": "es",
+  "nota": "Cada linea se puede grabar como res://voces/<personaje>/<linea>_<n>.ogg (n = posicion desde 0). Sin archivo, solo las lineas importantes usan la voz del sistema.",
+  "personajes": {
+    "portador": {
+      "ataque": [
+        "¡Hah!",
+        "¡Toma esto!"
+      ],
+      "habilidad": [
+        "¡Luz y sombra!",
+        "¡Destello!"
+      ],
+      "gran_poder": [
+        "¡Eclipse Total!",
+        "¡Que se apague el cielo!"
+      ],
+      "dano": [
+        "¡Argh!",
+        "Eso dolió."
+      ],
+      "cae": [
+        "No... todavía no."
+      ],
+      "victoria": [
+        "Lo logramos."
+      ],
+      "cambio": [
+        "¡Te toca!",
+        "Confío en ti."
+      ],
+      "nivel": [
+        "Me siento más fuerte."
+      ]
+    },
+    "orsolo_marek": {
+      "ataque": [
+        "¡Ahí va!",
+        "¡Firme!"
+      ],
+      "habilidad": [
+        "¡Marea Alta!",
+        "¡Agárrense!"
+      ],
+      "gran_poder": [
+        "¡Ancla Mayor!",
+        "¡Que baje la marea!"
+      ],
+      "dano": [
+        "¡Uf!",
+        "He tenido peores olas."
+      ],
+      "cae": [
+        "Me hundo..."
+      ],
+      "victoria": [
+        "Mar en calma."
+      ],
+      "cambio": [
+        "Yo me encargo.",
+        "A mí el timón."
+      ],
+      "nivel": [
+        "Viento en popa."
+      ]
+    },
+    "iskra_dorrel": {
+      "ataque": [
+        "¡Arde!",
+        "¡Chispa!"
+      ],
+      "habilidad": [
+        "¡Chispa Soberana!",
+        "¡Fuera de mi camino!"
+      ],
+      "gran_poder": [
+        "¡Caldera Abierta!",
+        "¡Que todo arda!"
+      ],
+      "dano": [
+        "¡Me las pagas!",
+        "¡Ay!"
+      ],
+      "cae": [
+        "Se me apagó el fuego..."
+      ],
+      "victoria": [
+        "¡Eso fue una fiesta!"
+      ],
+      "cambio": [
+        "¡Mi turno!",
+        "¡Hazte a un lado!"
+      ],
+      "nivel": [
+        "¡Más fuego!"
+      ]
+    },
+    "aldara_quinn": {
+      "ataque": [
+        "Bien apuntado.",
+        "Ahí."
+      ],
+      "habilidad": [
+        "¡Flecha de Alisio!",
+        "¡Siente el viento!"
+      ],
+      "gran_poder": [
+        "¡Tormenta de Plumas!",
+        "¡Que llueva el cielo!"
+      ],
+      "dano": [
+        "¡Cuidado!",
+        "Me rozó."
+      ],
+      "cae": [
+        "El viento... se calma."
+      ],
+      "victoria": [
+        "Despejado."
+      ],
+      "cambio": [
+        "Cubro tu espalda.",
+        "Desde lejos, mejor."
+      ],
+      "nivel": [
+        "Cada vez más rápida."
+      ]
+    },
+    "selenia_vael": {
+      "ataque": [
+        "Que la luna te guíe.",
+        "Con calma."
+      ],
+      "habilidad": [
+        "¡Brote Lunar!",
+        "Florece."
+      ],
+      "gran_poder": [
+        "¡Claro de Plata!",
+        "¡Que la luz los cure!"
+      ],
+      "dano": [
+        "Ay...",
+        "Estoy bien."
+      ],
+      "cae": [
+        "Perdónenme..."
+      ],
+      "victoria": [
+        "Todos a salvo."
+      ],
+      "cambio": [
+        "Descansa un momento.",
+        "Yo te cuido."
+      ],
+      "nivel": [
+        "La luna me escucha."
+      ]
+    },
+    "brogan_tull": {
+      "ataque": [
+        "¡Hup!",
+        "¡Toma!"
+      ],
+      "habilidad": [
+        "¡Muro de Veta!",
+        "¡Aquí no pasan!"
+      ],
+      "gran_poder": [
+        "¡Golpe de Cantera!",
+        "¡Que tiemble la roca!"
+      ],
+      "dano": [
+        "¡Ni cosquillas!",
+        "Hmpf."
+      ],
+      "cae": [
+        "La montaña... también cae."
+      ],
+      "victoria": [
+        "Obra terminada."
+      ],
+      "cambio": [
+        "Déjame pasar.",
+        "Yo aguanto."
+      ],
+      "nivel": [
+        "Más duro que la roca."
+      ]
+    },
+    "vesna_holt": {
+      "ataque": [
+        "Fría y precisa.",
+        "Quieto."
+      ],
+      "habilidad": [
+        "¡Escarcha Tejida!",
+        "Congélate."
+      ],
+      "gran_poder": [
+        "¡Aurora Quieta!",
+        "¡Silencio, nieve!"
+      ],
+      "dano": [
+        "Qué descortés.",
+        "Frío... no tanto."
+      ],
+      "cae": [
+        "Se acabó el invierno..."
+      ],
+      "victoria": [
+        "Todo en calma."
+      ],
+      "cambio": [
+        "Mantén la calma.",
+        "Yo me ocupo."
+      ],
+      "nivel": [
+        "Mi hielo se afina."
+      ]
+    }
+  }
+}

@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "nota": "Valores provisionales sin equilibrar.",
+  "nota": "Valores provisionales sin equilibrar. La habilidad (no elemental) carga el gran poder (elemental); la energia no se pierde.",
   "constantes": {
     "defensa_base": 200,
     "defensa_por_nivel": 10,
     "probabilidad_critico": 0.1,
     "dano_critico": 1.5,
-    "duracion_aura_s": 8.0,
-    "energia_por_golpe": 6,
-    "energia_por_habilidad": 20,
+    "duracion_aura_s": 10.0,
+    "energia_por_golpe": 0,
+    "energia_por_habilidad": 25,
     "invulnerable_tras_golpe_s": 0.8
   },
   "elementos": {

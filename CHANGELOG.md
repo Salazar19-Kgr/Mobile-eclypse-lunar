@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 0.12.0
+- Las 6 naciones son regiones jugables con su propio tema (terreno, cielo, agua, arboles) y sus enemigos. Boton Viajar: cada nacion se abre al llegar a su nivel minimo.
+- Jefe Gran Zarza con ataques de zona avisados en el suelo y fase de furia por debajo del 50 % de vida.
+
+## 0.11.0
+- Inicio del juego: pantalla de titulo animada, Continuar / Nuevo viaje, nombre del Portador y prologo.
+- Progresion: personajes hasta nivel 100, rangos con tope cada 8 niveles (ascender con monedas), XP por enemigo, libros como XP. Enemigos escalan de nivel segun la nacion. Guardado en el telefono.
+- Reaparicion de enemigos con reloj real (2 h, jefe 24 h; 90 s mientras sea prueba), cantidad por nacion y jefe de Lunaria como enemigo grande.
+- Sonido: efectos y musica provisionales por codigo; voces con lineas por personaje (grabaciones por paquete o voz del sistema).
+
+## 0.10.0
+- Equipo de 4 personajes con cambio (naturaleza, agua, fuego, aire), cada uno con vida, carga y enfriamiento propios.
+- Nueva regla: la habilidad (fisica) carga el gran poder (la habilidad elemental) y la carga no se pierde. Las reacciones salen al combinar grandes poderes.
+- Modelos de personaje por codigo con animaciones (reposo, correr, 3 ataques, habilidad, gran poder, golpe). Ver `ARTE_Y_ANIMACION.md`.
+
 ## 0.9.0
 - Combate: ataque basico en combo de 3 golpes, habilidad elemental con enfriamiento y gran poder con cinematica de pelicula (camara lenta, barras de cine, tinte, zoom, titulo, destello). Efectos visuales por codigo, parada de impacto y sacudida de camara.
 - 15 reacciones elementales (todas las parejas), formula de dano con defensa y criticos, energia para el gran poder.

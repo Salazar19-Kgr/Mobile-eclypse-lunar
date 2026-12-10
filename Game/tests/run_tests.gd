@@ -10,6 +10,9 @@ const PackManager := preload("res://scripts/content/pack_manager.gd")
 const QualityProfile := preload("res://scripts/settings/quality_profile.gd")
 const CombatMath := preload("res://scripts/combat/combat_math.gd")
 const Combatant := preload("res://scripts/combat/combatant.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
+const SaveGame := preload("res://scripts/progress/save_game.gd")
+const SoundSynth := preload("res://scripts/audio/sound_synth.gd")
 
 var _fallos := 0
 var _total := 0
@@ -46,6 +49,7 @@ func _init() -> void:
 	_pruebas_mundo()
 	_pruebas_paquetes()
 	_pruebas_combate()
+	_pruebas_progreso()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -82,7 +86,7 @@ func _pruebas_mundo() -> void:
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
 		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
 		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
-		"res://scripts/combat/cinematic_player.gd", "res://scripts/ui/combat_hud.gd"]
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))
@@ -128,3 +132,31 @@ func _pruebas_combate() -> void:
 	_check("la energia no pasa del maximo", c.energia_llena() and c.energia == c.energia_max)
 	_check("primer elemento queda como aura", c.aplicar_elemento("water", tabla).is_empty() and c.aura == "water")
 	_check("segundo elemento dispara reaccion y limpia aura", c.aplicar_elemento("fire", tabla).get("id", "") == "bruma" and c.aura == "")
+
+func _pruebas_progreso() -> void:
+	var cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/progresion.json"))
+	_check("progresion.json carga", typeof(cfg) == TYPE_DICTIONARY)
+	_check("tope del rango 0 = 8", Progression.tope(0, cfg) == 8)
+	_check("el tope nunca pasa de 100", Progression.tope(50, cfg) == 100)
+	_check("rango maximo = 12", Progression.rango_max(cfg) == 12 and Progression.tope(12, cfg) == 100)
+	_check("nivel 1 rango 0 conserva la base", Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 1, 0, cfg)["vida"] == 1000.0)
+	_check("subir nivel aumenta las estadisticas", Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 50, 0, cfg)["ataque"] > 26.0)
+	_check("subir rango aumenta las estadisticas", Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 8, 1, cfg)["vida"] > Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 8, 0, cfg)["vida"])
+	_check("enemigo en su nivel de referencia conserva su base", Progression.enemy_stats({"vida": 180, "ataque": 35, "defensa": 20}, 1, 1, cfg)["vida"] == 180.0)
+	_check("enemigo de mayor nivel es mas fuerte", Progression.enemy_stats({"vida": 180, "ataque": 35, "defensa": 20}, 1, 20, cfg)["vida"] > 180.0)
+	_check("la experiencia necesaria crece", Progression.xp_siguiente(50, cfg) > Progression.xp_siguiente(10, cfg))
+	_check("el costo de ascender crece", Progression.costo_ascension(5, cfg) > Progression.costo_ascension(0, cfg))
+	_check("nivel de enemigo se limita al rango de la nacion", Progression.nivel_enemigo(80.0, 1, 16) == 16 and Progression.nivel_enemigo(0.0, 1, 16) == 1)
+	var ruta := "user://prueba_progreso.json"
+	var g := SaveGame.new()
+	g.nuevo("Ana")
+	g.miembro("portador")["nivel"] = 7
+	g.marcar_derrotado("lunaria_00", 123.0)
+	g.guardar(ruta)
+	var h := SaveGame.new()
+	_check("la partida se carga", h.cargar(ruta))
+	_check("la partida conserva nombre, nivel y enemigos caidos", h.nombre() == "Ana" and int(h.miembro("portador")["nivel"]) == 7 and h.derrotado("lunaria_00") == 123.0)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ruta))
+	for n in ["golpe", "tajo", "habilidad", "gran_poder", "reaccion", "nivel", "dano", "cambio", "muerte", "ui"]:
+		var w := SoundSynth.crear(n)
+		_check("sonido %s generado" % n, w != null and w.data.size() > 100)
