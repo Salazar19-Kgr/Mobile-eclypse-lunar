@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "nota": "Diseno provisional de eventos y regalos. Principios en Documentation/EVENTOS.md. Sin programar aun: solo la bienvenida esta en el juego.",
+  "principios": [
+    "Ninguna recompensa de evento se pierde: se puede reclamar hasta 14 dias despues de que termine.",
+    "Los dias de inicio de sesion perdidos se recuperan.",
+    "Los eventos vuelven a repetirse; nada queda perdido para siempre.",
+    "Los eventos dan personajes y armas completos, no solo gemas.",
+    "El progreso de garantia (pity) no se pierde entre banners."
+  ],
+  "eventos": [
+    {
+      "id": "camino_del_eclipse",
+      "nombre": "Camino del Eclipse",
+      "tipo": "inicio_de_sesion",
+      "duracion_dias": 30,
+      "gracia_dias": 14,
+      "recuperar_dias_perdidos": true,
+      "recompensas": {
+        "eclypsegemas": 3000,
+        "libros": 40,
+        "personaje_4_estrellas_a_eleccion": 1
+      }
+    },
+    {
+      "id": "caceria_de_esquirlas",
+      "nombre": "Caceria de Esquirlas",
+      "tipo": "combate",
+      "duracion_dias": 14,
+      "gracia_dias": 14,
+      "recompensas": {
+        "eclypsegemas": 1200,
+        "monedas": 3000,
+        "arma_4_estrellas": 1
+      }
+    },
+    {
+      "id": "viaje_del_cartografo",
+      "nombre": "Viaje del Cartografo",
+      "tipo": "exploracion",
+      "duracion_dias": 21,
+      "gracia_dias": 14,
+      "recompensas": {
+        "eclypsegemas": 1500,
+        "libros": 30
+      }
+    },
+    {
+      "id": "tirada_semanal",
+      "nombre": "Tirada del Eclipse",
+      "tipo": "semanal",
+      "duracion_dias": 7,
+      "gracia_dias": 0,
+      "recompensas": {
+        "tiradas_gratis": 1
+      }
+    },
+    {
+      "id": "festival_de_las_seis_naciones",
+      "nombre": "Festival de las Seis Naciones",
+      "tipo": "festival",
+      "duracion_dias": 28,
+      "gracia_dias": 14,
+      "recompensas": {
+        "eclypsegemas": 2400,
+        "personaje_4_estrellas_a_eleccion": 1,
+        "tiradas_gratis": 3
+      }
+    }
+  ]
+}

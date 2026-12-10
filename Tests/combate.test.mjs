@@ -153,3 +153,58 @@ test('cada nacion tiene un estilo de relieve distinto, props y ambiente', () => 
   }
   assert.equal(estilos.size, 6);
 });
+
+const bienvenida = leer('bienvenida.json');
+const armas = leer('armas.json').armas;
+const eventos = leer('eventos.json');
+
+test('bienvenida: opciones de 5 y 4 estrellas existen con la rareza correcta', () => {
+  const por = Object.fromEntries(personajes.map((p) => [p.id, p]));
+  const o5 = bienvenida.elige_5_estrellas;
+  const o4 = bienvenida.elige_4_estrellas;
+  assert.equal(o5.opciones.length, 3);
+  assert.equal(o5.cantidad, 1);
+  assert.ok(o4.opciones.length >= o4.cantidad + 3, 'hay donde elegir');
+  assert.equal(o4.cantidad, 3);
+  for (const id of o5.opciones) assert.equal(por[id].rareza, 5, id);
+  for (const id of o4.opciones) assert.equal(por[id].rareza, 4, id);
+  assert.equal(new Set([...o5.opciones, ...o4.opciones]).size, o5.opciones.length + o4.opciones.length);
+  assert.ok(bienvenida.eclypsegemas >= 450 && bienvenida.monedas > 0 && bienvenida.libros > 0);
+  assert.ok(bienvenida.equipo_inicial.includes('portador'));
+});
+
+test('bienvenida: cada personaje tiene su arma propia del tipo correcto', () => {
+  for (const p of personajes) {
+    const a = armas[p.id];
+    assert.ok(a, `arma de ${p.id}`);
+    assert.equal(a.tipo, p.arma, p.id);
+    assert.equal(a.rareza, p.rareza, p.id);
+    assert.ok(a.ataque_base > 0 && a.nombre.length > 2, p.id);
+  }
+  const nombres = Object.values(armas).map((a) => a.nombre);
+  assert.equal(new Set(nombres).size, nombres.length);
+});
+
+test('bienvenida: hay opciones de 4 estrellas para cada elemento', () => {
+  const por = Object.fromEntries(personajes.map((p) => [p.id, p]));
+  const els = new Set(bienvenida.elige_4_estrellas.opciones.map((id) => por[id].elemento));
+  assert.equal(els.size, 6);
+});
+
+test('eventos: sin perdidas y con recompensas generosas', () => {
+  assert.ok(eventos.principios.length >= 4);
+  assert.ok(eventos.eventos.length >= 4);
+  for (const e of eventos.eventos) {
+    assert.ok(e.duracion_dias > 0 && Object.keys(e.recompensas).length > 0, e.id);
+    if (e.duracion_dias > 7) assert.ok(e.gracia_dias >= 14, `${e.id} se puede reclamar tras terminar`);
+  }
+  const login = eventos.eventos.find((e) => e.tipo === 'inicio_de_sesion');
+  assert.ok(login.recuperar_dias_perdidos);
+});
+
+test('invitado: el boton temporal existe y usa archivo aparte', () => {
+  const t = readFileSync(new URL('../Game/scripts/ui/title_screen.gd', import.meta.url), 'utf8');
+  const g = readFileSync(new URL('../Game/scripts/progress/save_game.gd', import.meta.url), 'utf8');
+  assert.match(t, /invitado/i);
+  assert.match(g, /RUTA_INVITADO/);
+});

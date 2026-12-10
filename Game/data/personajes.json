@@ -45,7 +45,7 @@
       "arma": "catalyst",
       "rol": "sanador",
       "nacion": "lunaria",
-      "rareza": 5,
+      "rareza": 4,
       "estadisticas_nivel1": {
         "vida": 1050,
         "ataque": 20,
@@ -81,7 +81,7 @@
       "arma": "spear",
       "rol": "apoyo",
       "nacion": "marevia",
-      "rareza": 5,
+      "rareza": 4,
       "estadisticas_nivel1": {
         "vida": 1150,
         "ataque": 23,
@@ -153,7 +153,7 @@
       "arma": "sword",
       "rol": "escudo y dano",
       "nacion": "tectara",
-      "rareza": 5,
+      "rareza": 4,
       "estadisticas_nivel1": {
         "vida": 1300,
         "ataque": 24,
@@ -252,6 +252,114 @@
           1.3
         ],
         "alcance": 6.0
+      }
+    },
+    {
+      "id": "mirel_zandra",
+      "nombre": "Mirel Zandra",
+      "elemento": "fire",
+      "arma": "catalyst",
+      "rol": "apoyo de fuego",
+      "nacion": "pirakar",
+      "rareza": 4,
+      "estadisticas_nivel1": {
+        "vida": 950,
+        "ataque": 21,
+        "defensa": 52
+      },
+      "habilidad": {
+        "nombre": "Chispa de Vela",
+        "descripcion": "Una llama corta que marca al enemigo.",
+        "enfriamiento_s": 9,
+        "multiplicador": 1.7,
+        "alcance": 6.0
+      },
+      "gran_poder": {
+        "nombre": "Faro Ardiente",
+        "descripcion": "Un faro de fuego que ilumina y quema alrededor.",
+        "energia": 60,
+        "multiplicador": 4.8,
+        "radio": 9.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.8,
+          0.9,
+          1.3
+        ],
+        "alcance": 6.0
+      }
+    },
+    {
+      "id": "taro_quill",
+      "nombre": "Taro Quill",
+      "elemento": "wind",
+      "arma": "spear",
+      "rol": "dano veloz",
+      "nacion": "zefirra",
+      "rareza": 4,
+      "estadisticas_nivel1": {
+        "vida": 1050,
+        "ataque": 24,
+        "defensa": 56
+      },
+      "habilidad": {
+        "nombre": "Estocada de Brisa",
+        "descripcion": "Un embate rapido que empuja a los enemigos.",
+        "enfriamiento_s": 8,
+        "multiplicador": 1.9,
+        "alcance": 4.5
+      },
+      "gran_poder": {
+        "nombre": "Remolino de Lanza",
+        "descripcion": "Gira la lanza y levanta un remolino.",
+        "energia": 70,
+        "multiplicador": 5.2,
+        "radio": 8.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.9,
+          1.0,
+          1.5
+        ],
+        "alcance": 3.2
+      }
+    },
+    {
+      "id": "nesta_frey",
+      "nombre": "Nesta Frey",
+      "elemento": "ice",
+      "arma": "bow",
+      "rol": "control a distancia",
+      "nacion": "hielmark",
+      "rareza": 4,
+      "estadisticas_nivel1": {
+        "vida": 930,
+        "ataque": 25,
+        "defensa": 50
+      },
+      "habilidad": {
+        "nombre": "Flecha de Cristal",
+        "descripcion": "Una flecha helada que perfora y frena.",
+        "enfriamiento_s": 9,
+        "multiplicador": 1.8,
+        "alcance": 9.0
+      },
+      "gran_poder": {
+        "nombre": "Ventisca Dirigida",
+        "descripcion": "Una ventisca que cae donde apunta.",
+        "energia": 70,
+        "multiplicador": 5.0,
+        "radio": 10.0
+      },
+      "ataque_basico": {
+        "golpes": [
+          0.7,
+          0.8,
+          1.2
+        ],
+        "alcance": 10.0
       }
     }
   ]

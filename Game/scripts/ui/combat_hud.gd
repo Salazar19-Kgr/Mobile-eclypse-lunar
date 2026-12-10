@@ -17,6 +17,9 @@ var _msg: Label
 var _b_hab: Button
 var _b_gp: Button
 var _equipo: Array = []
+var _monedas := 0
+var _libros_n := 0
+var _gemas := 0
 var _nivel: Label
 var _b_asc: Button
 var _viaje: VBoxContainer
@@ -29,11 +32,11 @@ func _ready() -> void:
 	_energia = _barra(Vector2(20, 48), Color(0.35, 0.75, 1.0))
 	_botin = Label.new()
 	_botin.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_botin.offset_left = -240.0
+	_botin.offset_left = -480.0
 	_botin.offset_right = -20.0
 	_botin.offset_top = 20.0
 	_botin.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_botin.text = "Monedas 0   Libros 0"
+	_botin.text = "Eclypsegemas 0   Monedas 0   Libros 0"
 	add_child(_botin)
 	_msg = Label.new()
 	_msg.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -103,7 +106,16 @@ func set_enfriamiento(restante: float, _total: float) -> void:
 	_b_hab.disabled = restante > 0.0
 
 func set_botin(monedas: int, libros: int) -> void:
-	_botin.text = "Monedas %d   Libros %d" % [monedas, libros]
+	_monedas = monedas
+	_libros_n = libros
+	_refrescar_botin()
+
+func set_gemas(n: int) -> void:
+	_gemas = n
+	_refrescar_botin()
+
+func _refrescar_botin() -> void:
+	_botin.text = "Eclypsegemas %d   Monedas %d   Libros %d" % [_gemas, _monedas, _libros_n]
 
 func mostrar(texto: String) -> void:
 	_msg.text = texto

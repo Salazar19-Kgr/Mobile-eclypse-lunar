@@ -14,6 +14,7 @@ const Progression := preload("res://scripts/progress/progression.gd")
 const SaveGame := preload("res://scripts/progress/save_game.gd")
 const SoundSynth := preload("res://scripts/audio/sound_synth.gd")
 const TerrainStyles := preload("res://scripts/world/terrain_styles.gd")
+const WelcomeGifts := preload("res://scripts/progress/welcome_gifts.gd")
 
 var _fallos := 0
 var _total := 0
@@ -52,6 +53,7 @@ func _init() -> void:
 	_pruebas_combate()
 	_pruebas_progreso()
 	_pruebas_terreno()
+	_pruebas_bienvenida()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -88,7 +90,7 @@ func _pruebas_mundo() -> void:
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
 		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
 		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
-		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://scripts/ui/welcome_screen.gd", "res://scripts/progress/welcome_gifts.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))
@@ -187,3 +189,24 @@ func _pruebas_terreno() -> void:
 		_check("el inicio de %s es suelo firme" % id, TerrainStyles.altura(estilo, 0.0, 0.0, n1, n2, n3) > -1.0)
 		if estilo == "islas_cielo":
 			_check("el inicio de las islas del cielo esta dentro de la isla", TerrainStyles.mascara(0.0, 0.0, n1, n2) >= TerrainStyles.UMBRAL_ISLA)
+
+func _pruebas_bienvenida() -> void:
+	var inv := SaveGame.new()
+	inv.nuevo_invitado()
+	_check("el invitado usa su propio archivo y esta marcado", inv.es_invitado() and inv.ruta == SaveGame.RUTA_INVITADO and inv.ruta != SaveGame.RUTA)
+	var regalo = JSON.parse_string(FileAccess.get_file_as_string("res://data/bienvenida.json"))
+	var buena := {"cinco": "iskra_dorrel", "cuatro": ["selenia_vael", "orsolo_marek", "brogan_tull"]}
+	var g := SaveGame.new()
+	g.nuevo("Ana")
+	_check("eleccion valida se aplica", WelcomeGifts.aplicar(g, buena, regalo))
+	_check("el equipo queda con Portador, el de 5 y los 3 de 4 estrellas", g.data["equipo"] == ["portador", "iskra_dorrel", "selenia_vael", "orsolo_marek", "brogan_tull"])
+	_check("llegan las eclypsegemas del regalo", int(g.data["eclypsegemas"]) == int(regalo["eclypsegemas"]))
+	_check("no se puede reclamar dos veces", not WelcomeGifts.aplicar(g, buena, regalo))
+	var h := SaveGame.new()
+	h.nuevo("Ben")
+	_check("5 estrellas fuera de la lista se rechaza", not WelcomeGifts.aplicar(h, {"cinco": "selenia_vael", "cuatro": ["orsolo_marek", "brogan_tull", "mirel_zandra"]}, regalo))
+	_check("repetir un personaje de 4 estrellas se rechaza", not WelcomeGifts.aplicar(h, {"cinco": "iskra_dorrel", "cuatro": ["orsolo_marek", "orsolo_marek", "brogan_tull"]}, regalo))
+	_check("menos de 3 de 4 estrellas se rechaza", not WelcomeGifts.aplicar(h, {"cinco": "iskra_dorrel", "cuatro": ["orsolo_marek"]}, regalo))
+	_check("un rechazo no entrega nada", int(h.data["eclypsegemas"]) == 0 and not bool(h.data["bienvenida_hecha"]))
+	var st := Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 1, 0, {}, 8.0)
+	_check("el arma suma ataque", st["ataque"] == 34.0)

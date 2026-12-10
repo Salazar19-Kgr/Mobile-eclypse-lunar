@@ -8,7 +8,8 @@ const Toon := preload("res://shaders/toon.gdshader")
 const PELOS := {
 	"portador": Color(0.12, 0.13, 0.2), "selenia_vael": Color(0.85, 0.88, 0.95), "orsolo_marek": Color(0.4, 0.27, 0.18),
 	"aldara_quinn": Color(0.2, 0.55, 0.5), "brogan_tull": Color(0.25, 0.17, 0.12), "iskra_dorrel": Color(0.75, 0.2, 0.12),
-	"vesna_holt": Color(0.8, 0.9, 1.0)}
+	"vesna_holt": Color(0.8, 0.9, 1.0),
+	"mirel_zandra": Color(0.79, 0.48, 0.23), "taro_quill": Color(0.91, 0.82, 0.48), "nesta_frey": Color(0.48, 0.72, 0.91)}
 const PIEL := Color(1.0, 0.86, 0.78)
 
 var velocidad := 0.0

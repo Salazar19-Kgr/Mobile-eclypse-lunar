@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 0.14.1
+- Android: activada la compresion de texturas ETC2/ASTC que exige la exportacion del APK.
+
+## 0.14.0
+- Regalo de bienvenida: 1 personaje de 5 estrellas (de 3) y 3 de 4 estrellas (de 6), cada uno con su arma, mas eclypsegemas, monedas y libros.
+- 3 personajes nuevos de 4 estrellas (Mirel Zandra, Taro Quill, Nesta Frey) con voces; Selenia, Orsolo y Brogan pasan a 4 estrellas.
+- Armas propias (armas.json) con bonus de ataque; equipo de 5 (tecla 5); HUD muestra eclypsegemas.
+- Diseno de eventos sin perdidas (eventos.json, EVENTOS.md).
+- Modo invitado temporal para pruebas (partida aparte).
+
 ## 0.13.0
 - Cada nacion con relieve propio: archipielago, islas flotantes sobre nubes, mesetas escalonadas, volcan con crater y lava, glaciar con grietas. Adornos, ambiente (luciernagas, burbujas, polen, polvo, brasas, nieve), luz y niebla por nacion.
 - Eclipse roto en el cielo con la corona del color de la nacion y auroras. Caida al vacio con reaparicion.

@@ -9,9 +9,9 @@ static func crecimiento(nivel: int, c: Dictionary = {}) -> float:
 	return 1.0 + _c(c, "crecimiento_nivel", 0.065) * float(maxi(nivel, 1) - 1)
 
 ## Estadisticas de un personaje: base de nivel 1 por nivel y rango.
-static func stats(base: Dictionary, nivel: int, rango: int, c: Dictionary = {}) -> Dictionary:
+static func stats(base: Dictionary, nivel: int, rango: int, c: Dictionary = {}, arma_ataque: float = 0.0) -> Dictionary:
 	var m := crecimiento(nivel, c) * (1.0 + _c(c, "bono_rango", 0.04) * float(rango))
-	return {"vida": roundf(float(base["vida"]) * m), "ataque": roundf(float(base["ataque"]) * m), "defensa": roundf(float(base["defensa"]) * m)}
+	return {"vida": roundf(float(base["vida"]) * m), "ataque": roundf((float(base["ataque"]) + arma_ataque) * m), "defensa": roundf(float(base["defensa"]) * m)}
 
 ## Estadisticas de un enemigo: la base esta dada a su nivel de referencia y se escala al nivel real.
 static func enemy_stats(base: Dictionary, nivel_ref: int, nivel: int, c: Dictionary = {}) -> Dictionary:

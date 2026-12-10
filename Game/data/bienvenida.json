@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "nota": "Regalo de bienvenida. Todo se puede cambiar aqui. El Portador siempre esta en el equipo.",
+  "eclypsegemas": 2700,
+  "monedas": 500,
+  "libros": 20,
+  "elige_5_estrellas": {
+    "cantidad": 1,
+    "opciones": [
+      "iskra_dorrel",
+      "aldara_quinn",
+      "vesna_holt"
+    ]
+  },
+  "elige_4_estrellas": {
+    "cantidad": 3,
+    "opciones": [
+      "selenia_vael",
+      "orsolo_marek",
+      "brogan_tull",
+      "mirel_zandra",
+      "taro_quill",
+      "nesta_frey"
+    ]
+  },
+  "equipo_inicial": [
+    "portador"
+  ]
+}

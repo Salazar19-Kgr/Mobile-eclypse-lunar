@@ -19,6 +19,7 @@ signal equipo_cambiado(indice)
 signal botin(monedas, libros)
 signal mensaje(texto)
 signal progreso_cambiado(nombre, nivel, rango, xp, xp_sig, tope, costo)
+signal gemas_cambiadas(cantidad)
 signal peligro
 signal victoria
 
@@ -72,7 +73,7 @@ func setup(p_player: CharacterBody3D, p_pjs: Array, p_cfg: Dictionary, p_mundo: 
 	for p in p_pjs:
 		var s := Combatant.new()
 		var info: Dictionary = guardado.miembro(str(p["id"]))
-		var st := Progression.stats(p["estadisticas_nivel1"], int(info["nivel"]), int(info["rango"]), prog)
+		var st := Progression.stats(p["estadisticas_nivel1"], int(info["nivel"]), int(info["rango"]), prog, float(p.get("arma_ataque", 0.0)))
 		s.nombre = str(p["nombre"])
 		s.nivel = int(info["nivel"])
 		s.elemento = str(p["elemento"])
@@ -129,6 +130,7 @@ func _emitir_progreso() -> void:
 	var r := int(info["rango"])
 	progreso_cambiado.emit(str(pj["nombre"]).split(" ")[0], n, r, int(info["xp"]), Progression.xp_siguiente(n, prog), Progression.tope(r, prog), Progression.costo_ascension(r, prog))
 	botin.emit(int(guardado.data.get("monedas", 0)), int(guardado.data.get("libros", 0)))
+	gemas_cambiadas.emit(int(guardado.data.get("eclypsegemas", 0)))
 
 ## Recalcula las estadisticas de un personaje tras subir de nivel o rango, conservando su proporcion de vida.
 func _recalcular(i: int) -> void:
@@ -136,7 +138,7 @@ func _recalcular(i: int) -> void:
 	var s: Combatant = m["stats"]
 	var info: Dictionary = m["info"]
 	var frac := s.vida / s.vida_max
-	var st := Progression.stats(m["pj"]["estadisticas_nivel1"], int(info["nivel"]), int(info["rango"]), prog)
+	var st := Progression.stats(m["pj"]["estadisticas_nivel1"], int(info["nivel"]), int(info["rango"]), prog, float(m["pj"].get("arma_ataque", 0.0)))
 	s.nivel = int(info["nivel"])
 	s.vida_max = float(st["vida"])
 	s.vida = maxf(1.0, s.vida_max * frac) if s.vivo() else 0.0
@@ -447,3 +449,5 @@ func _unhandled_input(event: InputEvent) -> void:
 				cambiar(2)
 			KEY_4:
 				cambiar(3)
+			KEY_5:
+				cambiar(4)

@@ -8,6 +8,8 @@ const LumiUI := preload("res://scripts/lumi/lumi_ui.gd")
 const BootScreen := preload("res://scripts/content/boot_screen.gd")
 const TitleScreen := preload("res://scripts/ui/title_screen.gd")
 const SaveGame := preload("res://scripts/progress/save_game.gd")
+const WelcomeScreen := preload("res://scripts/ui/welcome_screen.gd")
+const WelcomeGifts := preload("res://scripts/progress/welcome_gifts.gd")
 
 var _gs
 var _save
@@ -31,11 +33,16 @@ func _ready() -> void:
 	titulo.configurar(SaveGame.existe())
 	var op: Dictionary = await titulo.elegido
 	capa.queue_free()
-	if op["nuevo"]:
+	if op.get("invitado", false):
+		_save.nuevo_invitado()
+		_save.guardar()
+	elif op["nuevo"]:
 		_save.nuevo(str(op["nombre"]))
 		_save.guardar()
 	elif not _save.cargar():
 		_save.nuevo("Portador")
+	if not bool(_save.data.get("bienvenida_hecha", false)):
+		await _bienvenida()
 	_ui = LumiUI.new()
 	add_child(_ui)
 	_ui.linea_mostrada.connect(func(_id: String, _emocion: String, accion: String) -> void:
@@ -62,3 +69,26 @@ func _viajar(id: String) -> void:
 	_world.queue_free()
 	await get_tree().process_frame
 	_crear_mundo()
+
+func _leer(ruta: String) -> Dictionary:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(ruta))
+	return d if d is Dictionary else {}
+
+## Regalo de bienvenida: elegir personajes de 5 y 4 estrellas. Se repite hasta que la eleccion sea valida.
+func _bienvenida() -> void:
+	var regalo := _leer("res://data/bienvenida.json")
+	var pjs: Array = _leer("res://data/personajes.json").get("personajes", [])
+	var armas: Dictionary = _leer("res://data/armas.json").get("armas", {})
+	var elementos: Dictionary = _leer("res://data/combate.json").get("elementos", {})
+	while true:
+		var capa := CanvasLayer.new()
+		capa.layer = 30
+		add_child(capa)
+		var pantalla := WelcomeScreen.new()
+		capa.add_child(pantalla)
+		pantalla.configurar(pjs, armas, regalo, elementos)
+		var eleccion: Dictionary = await pantalla.listo
+		capa.queue_free()
+		if WelcomeGifts.aplicar(_save, eleccion, regalo):
+			_save.guardar()
+			return

@@ -86,6 +86,9 @@ func _menu() -> void:
 	if _hay_guardado:
 		_boton("Continuar", func() -> void: elegido.emit({"nuevo": false, "nombre": ""}))
 	_btn_nuevo = _boton("Nuevo viaje", _nuevo)
+	# TEMPORAL (pruebas): entra sin nombre ni prologo, con una partida aparte. Se quitara cuando exista el inicio de sesion real.
+	var inv := _boton("Entrar como invitado (prueba)", func() -> void: elegido.emit({"nuevo": true, "nombre": "Invitado", "invitado": true}))
+	inv.modulate = Color(0.8, 0.9, 1.0, 0.85)
 
 func _nuevo() -> void:
 	if _hay_guardado and not _confirmar:

@@ -477,13 +477,20 @@ func _combate(perfil: Dictionary) -> void:
 	if prog.is_empty() or cfg.is_empty() or pjs.is_empty() or ens.is_empty():
 		push_warning("Faltan datos de combate")
 		return
+	var armas := _leer_json("res://data/armas.json")
+	var ids: Array = guardado.data.get("equipo", [])
+	if ids.is_empty():
+		ids = ["portador", "orsolo_marek", "iskra_dorrel", "aldara_quinn"]
 	var party: Array = []
-	for id in ["portador", "orsolo_marek", "iskra_dorrel", "aldara_quinn"]:
+	for id in ids:
 		for p in pjs["personajes"]:
 			if p["id"] == id:
 				var q: Dictionary = p.duplicate(true)
 				if id == "portador":
 					q["nombre"] = guardado.nombre()
+				var ar: Dictionary = armas.get("armas", {}).get(id, {})
+				q["arma_ataque"] = float(ar.get("ataque_base", 0.0))
+				q["arma_nombre"] = str(ar.get("nombre", ""))
 				party.append(q)
 	hud = CombatHud.new()
 	add_child(hud)
@@ -518,6 +525,7 @@ func _combate(perfil: Dictionary) -> void:
 	hud.ascender.connect(combate.ascender)
 	hud.libros.connect(combate.usar_libros)
 	combate.progreso_cambiado.connect(hud.set_progreso)
+	combate.gemas_cambiadas.connect(hud.set_gemas)
 	audio = AudioManager.new()
 	add_child(audio)
 	combate.audio = audio

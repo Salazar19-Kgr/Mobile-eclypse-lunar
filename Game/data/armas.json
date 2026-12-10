@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "nota": "Cada personaje de bienvenida viene con su arma propia. El bonus de ataque es plano y escala con el nivel. Nombres provisionales.",
+  "armas": {
+    "portador": {
+      "nombre": "Hoja del Eclipse",
+      "tipo": "sword",
+      "rareza": 5,
+      "ataque_base": 12,
+      "efecto": "Brilla mas cuanto mas oscuro esta el cielo."
+    },
+    "selenia_vael": {
+      "nombre": "Libro de Plata",
+      "tipo": "catalyst",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Sus paginas se llenan de luz lunar."
+    },
+    "orsolo_marek": {
+      "nombre": "Pica de Marea",
+      "tipo": "spear",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Pesa menos cuando hay agua cerca."
+    },
+    "aldara_quinn": {
+      "nombre": "Arco del Alisio",
+      "tipo": "bow",
+      "rareza": 5,
+      "ataque_base": 12,
+      "efecto": "Sus flechas nunca pierden el rumbo del viento."
+    },
+    "brogan_tull": {
+      "nombre": "Espada de Cantera",
+      "tipo": "sword",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Tallada de una sola veta de roca."
+    },
+    "iskra_dorrel": {
+      "nombre": "Filo Soberano",
+      "tipo": "sword",
+      "rareza": 5,
+      "ataque_base": 12,
+      "efecto": "Su filo siempre esta tibio."
+    },
+    "vesna_holt": {
+      "nombre": "Cuento de Escarcha",
+      "tipo": "catalyst",
+      "rareza": 5,
+      "ataque_base": 12,
+      "efecto": "Cada pagina es un copo de nieve."
+    },
+    "mirel_zandra": {
+      "nombre": "Brasa Menor",
+      "tipo": "catalyst",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Una brasa que nunca se apaga."
+    },
+    "taro_quill": {
+      "nombre": "Lanza de Brisa",
+      "tipo": "spear",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Corta el aire sin hacer ruido."
+    },
+    "nesta_frey": {
+      "nombre": "Arco de Cristal",
+      "tipo": "bow",
+      "rareza": 4,
+      "ataque_base": 8,
+      "efecto": "Su cuerda es un hilo de hielo."
+    }
+  }
+}

@@ -219,6 +219,99 @@
       "nivel": [
         "Mi hielo se afina."
       ]
+    },
+    "mirel_zandra": {
+      "ataque": [
+        "¡Chispa!",
+        "Una brasita."
+      ],
+      "habilidad": [
+        "¡Chispa de Vela!",
+        "¡Alumbra!"
+      ],
+      "gran_poder": [
+        "¡Faro Ardiente!",
+        "¡Que se vea desde lejos!"
+      ],
+      "dano": [
+        "¡Quema!",
+        "Ay, ay."
+      ],
+      "cae": [
+        "Se me apagó la vela..."
+      ],
+      "victoria": [
+        "Qué bonito brilló."
+      ],
+      "cambio": [
+        "¡Voy!",
+        "Déjame alumbrar."
+      ],
+      "nivel": [
+        "Más luz."
+      ]
+    },
+    "taro_quill": {
+      "ataque": [
+        "¡Rápido!",
+        "Ahí voy."
+      ],
+      "habilidad": [
+        "¡Estocada de Brisa!",
+        "¡Al aire!"
+      ],
+      "gran_poder": [
+        "¡Remolino de Lanza!",
+        "¡Hora de girar!"
+      ],
+      "dano": [
+        "¡Casi!",
+        "Me alcanzó."
+      ],
+      "cae": [
+        "Me quedé sin viento..."
+      ],
+      "victoria": [
+        "Ni me despeiné."
+      ],
+      "cambio": [
+        "¡Yo primero!",
+        "Corro por ti."
+      ],
+      "nivel": [
+        "Más veloz."
+      ]
+    },
+    "nesta_frey": {
+      "ataque": [
+        "Directo.",
+        "Sin fallar."
+      ],
+      "habilidad": [
+        "¡Flecha de Cristal!",
+        "Quieto ahí."
+      ],
+      "gran_poder": [
+        "¡Ventisca Dirigida!",
+        "¡Que caiga el invierno!"
+      ],
+      "dano": [
+        "Frío... pero molesto.",
+        "Eso dolió."
+      ],
+      "cae": [
+        "Se rompió el cristal..."
+      ],
+      "victoria": [
+        "Blanco perfecto."
+      ],
+      "cambio": [
+        "Cubro desde lejos.",
+        "Apunto yo."
+      ],
+      "nivel": [
+        "Mi puntería afina."
+      ]
     }
   }
 }

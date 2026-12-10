@@ -3,14 +3,17 @@ extends RefCounted
 ## (para que reaparezca con el reloj real, aunque el juego este cerrado).
 
 const RUTA := "user://progreso.json"
+## Partida temporal del modo invitado (solo para pruebas). No toca la partida real.
+const RUTA_INVITADO := "user://invitado.json"
 
 var data := {}
+var ruta := RUTA
 
 static func existe(ruta: String = RUTA) -> bool:
 	return FileAccess.file_exists(ruta)
 
 func nuevo(nombre: String) -> void:
-	data = {"version": 1, "nombre": nombre, "miembros": {}, "monedas": 0, "libros": 0, "derrotados": {}}
+	data = {"version": 1, "nombre": nombre, "miembros": {}, "monedas": 0, "libros": 0, "eclypsegemas": 0, "equipo": [], "coleccion": [], "bienvenida_hecha": false, "derrotados": {}}
 
 func cargar(ruta: String = RUTA) -> bool:
 	if not FileAccess.file_exists(ruta):
@@ -24,12 +27,21 @@ func cargar(ruta: String = RUTA) -> bool:
 			data[k] = {}
 	return true
 
-func guardar(ruta: String = RUTA) -> int:
-	var f := FileAccess.open(ruta, FileAccess.WRITE)
+func guardar(destino: String = "") -> int:
+	var f := FileAccess.open(destino if destino != "" else ruta, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()
 	f.store_string(JSON.stringify(data))
 	return OK
+
+## Modo invitado temporal: partida nueva en un archivo aparte, se reinicia en cada entrada.
+func nuevo_invitado() -> void:
+	ruta = RUTA_INVITADO
+	nuevo("Invitado")
+	data["invitado"] = true
+
+func es_invitado() -> bool:
+	return bool(data.get("invitado", false))
 
 func nombre() -> String:
 	return str(data.get("nombre", "Portador"))

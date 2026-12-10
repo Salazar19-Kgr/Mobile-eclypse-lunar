@@ -7,7 +7,7 @@ const SoundSynth := preload("res://scripts/audio/sound_synth.gd")
 const NOMBRES := ["golpe", "tajo", "habilidad", "gran_poder", "reaccion", "nivel", "dano", "cambio", "muerte", "ui"]
 const PROBABILIDAD := {"ataque": 0.12, "habilidad": 0.5, "gran_poder": 1.0, "dano": 0.15, "cae": 1.0, "victoria": 1.0, "cambio": 0.5, "nivel": 1.0}
 const TTS_LINEAS := ["gran_poder", "cae", "victoria", "nivel"]
-const TONO := {"portador": 1.0, "selenia_vael": 1.25, "orsolo_marek": 0.8, "aldara_quinn": 1.15, "brogan_tull": 0.7, "iskra_dorrel": 1.1, "vesna_holt": 1.2}
+const TONO := {"portador": 1.0, "selenia_vael": 1.25, "orsolo_marek": 0.8, "aldara_quinn": 1.15, "brogan_tull": 0.7, "iskra_dorrel": 1.1, "vesna_holt": 1.2, "mirel_zandra": 1.2, "taro_quill": 0.95, "nesta_frey": 1.05}
 
 var volumen_sfx_db := 0.0
 var volumen_musica_db := -10.0
