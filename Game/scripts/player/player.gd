@@ -14,6 +14,9 @@ func jump() -> void:
 	_jump = true
 
 func _physics_process(delta: float) -> void:
+	if global_position.y < -30.0 and combate != null:
+		combate.reaparecer()
+		return
 	var input := Vector2.ZERO
 	if controls != null:
 		input = controls.move_vector

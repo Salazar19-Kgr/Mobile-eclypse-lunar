@@ -399,6 +399,11 @@ func _cae_el_activo() -> void:
 			return
 	_derrota()
 
+func reaparecer() -> void:
+	player.global_position = _spawn
+	player.velocity = Vector3.ZERO
+	mensaje.emit("Caiste al vacio")
+
 func _derrota() -> void:
 	mensaje.emit("El equipo cae... vuelves al inicio")
 	for m in miembros:

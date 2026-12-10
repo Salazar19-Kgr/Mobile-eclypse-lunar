@@ -63,3 +63,12 @@ Lunaria → Marévia → Zefirra → Tectara → Pirakar → Hielmark
 1. ¿Quieres otro orden de progresión o otra nación inicial?
 2. ¿Los gobernantes son jugables o solo aliados?
 3. ¿Cada nación con su propio tipo de arma de gobernante o libre?
+
+## Relieve y ambiente por nación (prototipo)
+- **Lunaria** (naturaleza): praderas con lago espejo, árboles de luz y flores brillantes, luciérnagas.
+- **Marévia** (agua): archipiélago de islas y lagunas, corales, columnas de roca, burbujas.
+- **Zefirra** (aire): islas flotantes sobre un mar de nubes (si caes, reapareces), pilares en espiral, cristales, polen en el viento.
+- **Tectara** (tierra): mesetas escalonadas y cañones con estratos de color, pilares, cristales ámbar, polvo.
+- **Pirakar** (fuego): volcán gigante con cráter de lava, ríos de lava, espinas de obsidiana, brasas.
+- **Hielmark** (hielo): glaciar con grietas, espiras de hielo, pinos nevados, aurora y nieve.
+Todas comparten el eclipse roto en el cielo, con la corona del color de la nación. Todo se define en `Game/data/progresion.json` (tema de cada nación).

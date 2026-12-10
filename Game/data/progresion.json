@@ -32,7 +32,66 @@
         "niebla": "#bfdcff",
         "agua": "#40a0f2",
         "hojas": "#338f47",
-        "troncos": "#734d33"
+        "troncos": "#734d33",
+        "estilo": "pradera",
+        "agua_tipo": "agua",
+        "corona": "#cfe6ff",
+        "niebla_densidad": 0.004,
+        "sol": {
+          "color": "#ffffff",
+          "energia": 1.0,
+          "rot": [
+            -50,
+            -30,
+            0
+          ]
+        },
+        "aurora": [
+          "#9fd8ff",
+          "#ffe9a8"
+        ],
+        "ambiente": {
+          "color": "#ffe8a0",
+          "gravedad": [
+            0,
+            0.15,
+            0
+          ],
+          "cantidad": 70,
+          "tam": 0.07,
+          "vida": 8
+        },
+        "props": [
+          {
+            "forma": "arbol",
+            "n": 90,
+            "color": "#338f47",
+            "esc": [
+              0.8,
+              1.4
+            ]
+          },
+          {
+            "forma": "arbol",
+            "n": 30,
+            "color": "#6fd8c0",
+            "emision": 0.8,
+            "esc": [
+              1.0,
+              1.6
+            ]
+          },
+          {
+            "forma": "coral",
+            "n": 140,
+            "color": "#ffe9a8",
+            "emision": 2.5,
+            "esc": [
+              0.3,
+              0.6
+            ]
+          }
+        ]
       }
     },
     "marevia": {
@@ -50,7 +109,71 @@
         "niebla": "#b5ecf5",
         "agua": "#2ec4e8",
         "hojas": "#2a9d8f",
-        "troncos": "#6b5a45"
+        "troncos": "#6b5a45",
+        "estilo": "archipielago",
+        "agua_tipo": "agua",
+        "corona": "#9ff0ff",
+        "niebla_densidad": 0.004,
+        "sol": {
+          "color": "#fff4d6",
+          "energia": 1.1,
+          "rot": [
+            -55,
+            -20,
+            0
+          ]
+        },
+        "ambiente": {
+          "color": "#bff6ff",
+          "gravedad": [
+            0,
+            0.8,
+            0
+          ],
+          "cantidad": 80,
+          "tam": 0.06,
+          "vida": 7
+        },
+        "props": [
+          {
+            "forma": "coral",
+            "n": 120,
+            "color": "#ff8a7a",
+            "esc": [
+              0.8,
+              2.0
+            ]
+          },
+          {
+            "forma": "coral",
+            "n": 80,
+            "color": "#ffd27a",
+            "esc": [
+              0.6,
+              1.6
+            ]
+          },
+          {
+            "forma": "pilar",
+            "n": 20,
+            "color": "#9fb2c0",
+            "alto": 6,
+            "radio": 0.9,
+            "esc": [
+              1.0,
+              2.0
+            ]
+          },
+          {
+            "forma": "roca",
+            "n": 40,
+            "color": "#8fa9b8",
+            "esc": [
+              0.6,
+              1.6
+            ]
+          }
+        ]
       }
     },
     "zefirra": {
@@ -68,7 +191,69 @@
         "niebla": "#e6f7e8",
         "agua": "#5cc8c0",
         "hojas": "#9fd87a",
-        "troncos": "#8a7a55"
+        "troncos": "#8a7a55",
+        "estilo": "islas_cielo",
+        "agua_tipo": "nubes",
+        "corona": "#e8ffd0",
+        "niebla_densidad": 0.003,
+        "sol": {
+          "color": "#fff0c8",
+          "energia": 1.1,
+          "rot": [
+            -45,
+            -40,
+            0
+          ]
+        },
+        "aurora": [
+          "#b8ffd8",
+          "#fff0a8"
+        ],
+        "ambiente": {
+          "color": "#e8ffd0",
+          "gravedad": [
+            1.6,
+            0.3,
+            0.4
+          ],
+          "cantidad": 90,
+          "tam": 0.06,
+          "vida": 6
+        },
+        "props": [
+          {
+            "forma": "pilar",
+            "n": 40,
+            "color": "#e8f0d0",
+            "alto": 9,
+            "radio": 0.5,
+            "esc": [
+              1.0,
+              2.4
+            ]
+          },
+          {
+            "forma": "cono",
+            "n": 60,
+            "color": "#8fffe0",
+            "emision": 2.0,
+            "alto": 2.4,
+            "radio": 0.5,
+            "esc": [
+              0.7,
+              1.6
+            ]
+          },
+          {
+            "forma": "arbol",
+            "n": 40,
+            "color": "#9fd87a",
+            "esc": [
+              0.8,
+              1.3
+            ]
+          }
+        ]
       }
     },
     "tectara": {
@@ -86,7 +271,65 @@
         "niebla": "#e8c9a0",
         "agua": "#8a7a5a",
         "hojas": "#7a8a3a",
-        "troncos": "#5a3f2a"
+        "troncos": "#5a3f2a",
+        "estilo": "mesetas",
+        "agua_tipo": "ninguna",
+        "corona": "#ffc070",
+        "niebla_densidad": 0.005,
+        "sol": {
+          "color": "#ffc88a",
+          "energia": 1.15,
+          "rot": [
+            -35,
+            -30,
+            0
+          ]
+        },
+        "ambiente": {
+          "color": "#d8b07a",
+          "gravedad": [
+            0.8,
+            0.1,
+            0.2
+          ],
+          "cantidad": 90,
+          "tam": 0.05,
+          "vida": 7
+        },
+        "props": [
+          {
+            "forma": "pilar",
+            "n": 70,
+            "color": "#b57a45",
+            "alto": 7,
+            "radio": 1.1,
+            "esc": [
+              0.8,
+              3.0
+            ]
+          },
+          {
+            "forma": "cono",
+            "n": 50,
+            "color": "#ffb347",
+            "emision": 2.0,
+            "alto": 2.5,
+            "radio": 0.45,
+            "esc": [
+              0.7,
+              1.8
+            ]
+          },
+          {
+            "forma": "roca",
+            "n": 80,
+            "color": "#8a6a50",
+            "esc": [
+              0.6,
+              1.8
+            ]
+          }
+        ]
       }
     },
     "pirakar": {
@@ -104,7 +347,65 @@
         "niebla": "#8a3a28",
         "agua": "#ff6a2a",
         "hojas": "#5a2a1a",
-        "troncos": "#2a1a14"
+        "troncos": "#2a1a14",
+        "estilo": "volcan",
+        "agua_tipo": "lava",
+        "corona": "#ff6a3a",
+        "niebla_densidad": 0.012,
+        "sol": {
+          "color": "#ff8a50",
+          "energia": 1.0,
+          "rot": [
+            -18,
+            40,
+            0
+          ]
+        },
+        "ambiente": {
+          "color": "#ff7a2a",
+          "gravedad": [
+            0,
+            1.2,
+            0
+          ],
+          "cantidad": 110,
+          "tam": 0.07,
+          "vida": 5
+        },
+        "props": [
+          {
+            "forma": "cono",
+            "n": 110,
+            "color": "#1e1416",
+            "alto": 5,
+            "radio": 0.8,
+            "esc": [
+              0.8,
+              2.5
+            ]
+          },
+          {
+            "forma": "cono",
+            "n": 50,
+            "color": "#ff5a1f",
+            "emision": 3.0,
+            "alto": 1.6,
+            "radio": 0.35,
+            "esc": [
+              0.7,
+              1.6
+            ]
+          },
+          {
+            "forma": "roca",
+            "n": 60,
+            "color": "#2a2224",
+            "esc": [
+              0.6,
+              1.8
+            ]
+          }
+        ]
       }
     },
     "hielmark": {
@@ -122,7 +423,67 @@
         "niebla": "#e8f6ff",
         "agua": "#a8dcf0",
         "hojas": "#9ac8e0",
-        "troncos": "#7a8aa0"
+        "troncos": "#7a8aa0",
+        "estilo": "glaciar",
+        "agua_tipo": "agua",
+        "corona": "#c8e8ff",
+        "niebla_densidad": 0.007,
+        "sol": {
+          "color": "#d6ecff",
+          "energia": 0.9,
+          "rot": [
+            -30,
+            20,
+            0
+          ]
+        },
+        "aurora": [
+          "#6dffb0",
+          "#6df0ff"
+        ],
+        "ambiente": {
+          "color": "#ffffff",
+          "gravedad": [
+            0.3,
+            -1.4,
+            0.2
+          ],
+          "cantidad": 140,
+          "tam": 0.06,
+          "vida": 7
+        },
+        "props": [
+          {
+            "forma": "cono",
+            "n": 120,
+            "color": "#bfe6ff",
+            "emision": 0.6,
+            "alto": 6,
+            "radio": 0.9,
+            "esc": [
+              0.8,
+              2.8
+            ]
+          },
+          {
+            "forma": "arbol",
+            "n": 60,
+            "color": "#e8f6ff",
+            "esc": [
+              0.8,
+              1.4
+            ]
+          },
+          {
+            "forma": "roca",
+            "n": 50,
+            "color": "#cfe0ee",
+            "esc": [
+              0.6,
+              1.6
+            ]
+          }
+        ]
       }
     }
   }

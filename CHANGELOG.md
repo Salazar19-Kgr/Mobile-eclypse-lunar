@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 0.13.0
+- Cada nacion con relieve propio: archipielago, islas flotantes sobre nubes, mesetas escalonadas, volcan con crater y lava, glaciar con grietas. Adornos, ambiente (luciernagas, burbujas, polen, polvo, brasas, nieve), luz y niebla por nacion.
+- Eclipse roto en el cielo con la corona del color de la nacion y auroras. Caida al vacio con reaparicion.
+- Entornos para ver el juego: capturas automaticas de las 6 naciones (rama capturas), version web en GitHub Pages, APK de prueba en Releases y seccion Probar en la pagina.
+
 ## 0.12.0
 - Las 6 naciones son regiones jugables con su propio tema (terreno, cielo, agua, arboles) y sus enemigos. Boton Viajar: cada nacion se abre al llegar a su nivel minimo.
 - Jefe Gran Zarza con ataques de zona avisados en el suelo y fase de furia por debajo del 50 % de vida.

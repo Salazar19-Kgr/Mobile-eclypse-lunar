@@ -139,3 +139,17 @@ test('cada nacion tiene tema visual completo y distinto', () => {
   }
   assert.equal(vistos.size, 6);
 });
+
+test('cada nacion tiene un estilo de relieve distinto, props y ambiente', () => {
+  const estilos = new Set();
+  for (const id of naciones.mundo.orden_progresion) {
+    const t = prog.naciones[id].tema;
+    assert.ok(['pradera', 'archipielago', 'islas_cielo', 'mesetas', 'volcan', 'glaciar'].includes(t.estilo), id);
+    assert.ok(['agua', 'lava', 'nubes', 'ninguna'].includes(t.agua_tipo), id);
+    assert.ok(t.props.length >= 3, id);
+    for (const p of t.props) assert.ok(['arbol', 'cono', 'pilar', 'coral', 'roca'].includes(p.forma) && p.n > 0, id);
+    assert.ok(t.ambiente.cantidad > 0 && t.sol.color && t.corona, id);
+    estilos.add(t.estilo);
+  }
+  assert.equal(estilos.size, 6);
+});

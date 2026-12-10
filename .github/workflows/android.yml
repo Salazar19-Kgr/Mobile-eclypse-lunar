@@ -1,12 +1,13 @@
 name: Android (APK de prueba)
 
 # Se ejecuta a mano: Actions > Android (APK de prueba) > Run workflow.
+# Publica el APK como descarga directa en https://github.com/Salazar19-Kgr/Mobile-eclypse-lunar/releases/tag/prueba
 # SIN VERIFICAR hasta que corra una vez. El APK sale firmado con la clave de depuracion de la imagen godot-ci.
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -34,3 +35,11 @@ jobs:
         with:
           name: MobileEclypseLunar-APK-de-prueba
           path: build/android/MobileEclypseLunar.apk
+      - name: Publicar APK como descarga directa
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prueba
+          name: APK de prueba (el mas reciente)
+          prerelease: true
+          body: "APK de depuracion generado automaticamente. Descargalo, abrelo en el telefono y permite instalar de origen desconocido."
+          files: build/android/MobileEclypseLunar.apk

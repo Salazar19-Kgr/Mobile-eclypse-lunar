@@ -1,0 +1,61 @@
+name: Capturas del juego
+
+# Saca capturas de las 6 naciones con un monitor virtual y las publica en la rama "capturas"
+# (https://github.com/Salazar19-Kgr/Mobile-eclypse-lunar/tree/capturas). Sirve para ver el juego sin el telefono.
+# Si el render falla, el registro queda en la misma rama (registro.txt).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar monitor virtual y graficos por software
+        run: |
+          apt-get update
+          apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils git
+      - name: Importar proyecto
+        run: godot --headless --path Game --import || true
+      - name: Sacar capturas
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/capturas
+          export CAPTURAS=/tmp/capturas
+          xvfb-run -a -s "-screen 0 1280x720x24" godot --path Game --rendering-driver opengl3 --rendering-method gl_compatibility --resolution 1280x720 --script res://tests/capturas.gd 2>&1 | tee /tmp/capturas/registro.txt
+      - name: Preparar pagina de capturas
+        run: |
+          cd /tmp/capturas
+          {
+            echo "# Capturas automaticas"
+            echo ""
+            echo "Commit: ${GITHUB_SHA}"
+            echo ""
+            for f in *.png; do
+              [ -f "$f" ] || continue
+              echo "## ${f%.png}"
+              echo "![${f%.png}](${f})"
+              echo ""
+            done
+          } > README.md
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: /tmp/capturas
+          if-no-files-found: warn
+      - name: Publicar en la rama capturas
+        run: |
+          cd /tmp/capturas
+          git init -b capturas
+          git config user.name "capturas-bot"
+          git config user.email "capturas-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Capturas del commit ${GITHUB_SHA}"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" capturas

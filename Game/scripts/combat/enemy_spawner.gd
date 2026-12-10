@@ -67,8 +67,7 @@ func _posicion(id: String, rmin: float, rmax: float) -> Vector3:
 		var r := rng.randf_range(rmin, rmax)
 		x = cos(ang) * r
 		z = sin(ang) * r
-		var h: float = mundo.height_at(x, z)
-		if h > -1.0 and h < 6.0:
+		if mundo.punto_valido(x, z):
 			break
 	return Vector3(x, mundo.height_at(x, z) + 1.0, z)
 

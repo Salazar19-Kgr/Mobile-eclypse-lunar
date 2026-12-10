@@ -15,6 +15,10 @@ const EnemySpawner := preload("res://scripts/combat/enemy_spawner.gd")
 const SaveGame := preload("res://scripts/progress/save_game.gd")
 const AudioManager := preload("res://scripts/audio/audio_manager.gd")
 
+const TerrainStyles := preload("res://scripts/world/terrain_styles.gd")
+const EclipseShader := preload("res://shaders/eclipse.gdshader")
+const AuroraShader := preload("res://shaders/aurora.gdshader")
+
 const GRID := 96
 const CELL := 2.0
 
@@ -27,9 +31,13 @@ var audio: Node
 var guardado
 var tema := {}
 var nacion := "lunaria"
+var estilo := "pradera"
+var cielo: Node3D
 
 signal viajar(nacion_id)
 var _noise := FastNoiseLite.new()
+var _n2: FastNoiseLite
+var _n3: FastNoiseLite
 
 func build(gs, save = null) -> void:
 	guardado = save
@@ -41,14 +49,18 @@ func build(gs, save = null) -> void:
 	var datos := _leer_json("res://data/progresion.json")
 	if datos.has("naciones") and datos["naciones"].has(nacion):
 		tema = datos["naciones"][nacion].get("tema", {})
-	_noise.seed = int(tema.get("semilla", 7))
-	_noise.frequency = 0.012
+	estilo = str(tema.get("estilo", "pradera"))
+	var semilla := int(tema.get("semilla", 7))
+	_noise = TerrainStyles.ruido(semilla, 0.012)
+	_n2 = TerrainStyles.ruido(semilla + 1, 0.035)
+	_n3 = TerrainStyles.ruido(semilla + 2, 0.02)
 	get_viewport().msaa_3d = perfil["msaa"]
 	_environment(perfil)
 	_terrain()
 	_water()
-	_trees(int(perfil["trees"]))
+	_props(perfil)
 	_player()
+	_decor(perfil)
 	var ui_layer := CanvasLayer.new()
 	ui_layer.layer = 5
 	add_child(ui_layer)
@@ -66,8 +78,28 @@ func _tc(k: String, por_defecto: String) -> Color:
 	return Color(str(tema.get(k, por_defecto)))
 
 func height_at(x: float, z: float) -> float:
-	var d := Vector2(x, z).length()
-	return _noise.get_noise_2d(x, z) * 14.0 * smoothstep(10.0, 40.0, d)
+	return TerrainStyles.altura(estilo, x, z, _noise, _n2, _n3)
+
+func _mascara(x: float, z: float) -> float:
+	return TerrainStyles.mascara(x, z, _noise, _n2)
+
+## Sitio donde se pueden poner enemigos y adornos (suelo firme, ni agua ni vacio ni cumbres imposibles).
+func punto_valido(x: float, z: float) -> bool:
+	var h := height_at(x, z)
+	if h < -1.0:
+		return false
+	match estilo:
+		"islas_cielo":
+			return _mascara(x, z) >= TerrainStyles.UMBRAL_ISLA + 0.06 and h < 14.0
+		"mesetas":
+			return h < 24.0
+		"volcan":
+			return h < 14.0
+	return h < 8.0
+
+func _process(_delta: float) -> void:
+	if cielo != null and player != null:
+		cielo.global_position = player.global_position
 
 func _toon(color: Color, emission := 0.0) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
@@ -90,37 +122,66 @@ func _environment(perfil: Dictionary) -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.fog_enabled = true
 	env.fog_light_color = _tc("niebla", "#bfdcff")
-	env.fog_density = 0.004
+	env.fog_density = float(tema.get("niebla_densidad", 0.004))
 	env.glow_enabled = bool(perfil["glow"])
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	var sol: Dictionary = tema.get("sol", {})
+	var rot: Array = sol.get("rot", [-50.0, -30.0, 0.0])
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-50.0, -30.0, 0.0)
+	sun.rotation_degrees = Vector3(float(rot[0]), float(rot[1]), float(rot[2]))
+	sun.light_color = Color(str(sol.get("color", "#ffffff")))
+	sun.light_energy = float(sol.get("energia", 1.0))
 	sun.shadow_enabled = bool(perfil["shadows"])
 	sun.directional_shadow_max_distance = 60.0
 	add_child(sun)
 
 func _terrain() -> void:
 	var half := GRID * CELL * 0.5
+	var islas := estilo == "islas_cielo"
 	var heights := PackedFloat32Array()
+	var masks := PackedFloat32Array()
 	heights.resize((GRID + 1) * (GRID + 1))
+	masks.resize((GRID + 1) * (GRID + 1))
 	for z in GRID + 1:
 		for x in GRID + 1:
-			heights[z * (GRID + 1) + x] = height_at(x * CELL - half, z * CELL - half)
+			var wx := x * CELL - half
+			var wz := z * CELL - half
+			heights[z * (GRID + 1) + x] = height_at(wx, wz)
+			if islas:
+				masks[z * (GRID + 1) + x] = _mascara(wx, wz)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(0)
 	for z in GRID:
 		for x in GRID:
 			var corners := [[x, z], [x + 1, z], [x, z + 1], [x + 1, z + 1]]
+			if islas:
+				var fuera := false
+				for c in corners:
+					if masks[c[1] * (GRID + 1) + c[0]] < TerrainStyles.UMBRAL_ISLA:
+						fuera = true
+				if fuera:
+					continue
 			var v: Array = []
+			var vb: Array = []
 			for c in corners:
-				var h: float = heights[c[1] * (GRID + 1) + c[0]]
-				v.append([Vector3(c[0] * CELL - half, h, c[1] * CELL - half), _color_for(h)])
+				var i: int = c[1] * (GRID + 1) + c[0]
+				var h: float = heights[i]
+				var px: float = c[0] * CELL - half
+				var pz: float = c[1] * CELL - half
+				v.append([Vector3(px, h, pz), _color_for(h, px, pz)])
+				if islas:
+					var grosor := 14.0 * smoothstep(TerrainStyles.UMBRAL_ISLA, TerrainStyles.UMBRAL_ISLA + 0.25, masks[i])
+					vb.append([Vector3(px, h - grosor, pz), _tc("roca", "#949ba8").darkened(0.35)])
 			for idx in [0, 1, 2, 1, 3, 2]:
 				st.set_color(v[idx][1])
 				st.add_vertex(v[idx][0])
+			if islas:
+				for idx in [0, 2, 1, 1, 2, 3]:
+					st.set_color(vb[idx][1])
+					st.add_vertex(vb[idx][0])
 	st.generate_normals()
 	var mesh := st.commit()
 	var mi := MeshInstance3D.new()
@@ -134,62 +195,231 @@ func _terrain() -> void:
 	body.add_child(cs)
 	add_child(body)
 
-func _color_for(h: float) -> Color:
+func _color_for(h: float, _x: float, _z: float) -> Color:
+	var bajo := _tc("bajo", "#57a84d")
+	var alto := _tc("alto", "#80bf5c")
+	match estilo:
+		"mesetas":
+			var c := bajo.lerp(alto, clampf((h - 2.0) / 18.0, 0.0, 1.0))
+			if int(floor((h - 2.0) / 3.2)) % 2 == 0:
+				c = c.darkened(0.14)
+			return c
+		"volcan":
+			if h < -0.5:
+				return _tc("roca", "#2a2224")
+			return _tc("roca", "#2a2224").lerp(alto, clampf((h - 4.0) / 16.0, 0.0, 1.0))
+		"glaciar":
+			if h < -1.0:
+				return _tc("agua", "#a8dcf0")
+			return bajo.lerp(alto, clampf((h + 6.0) / 16.0, 0.0, 1.0))
+		"archipielago":
+			if h < 0.4:
+				return _tc("arena", "#efe3b8")
 	if h < -1.2:
 		return _tc("arena", "#dbc78c")
-	if h > 6.0:
+	if h > 6.0 and estilo == "pradera":
 		return _tc("roca", "#949ba8")
-	return _tc("bajo", "#57a84d").lerp(_tc("alto", "#80bf5c"), clampf(h / 6.0, 0.0, 1.0))
+	return bajo.lerp(alto, clampf(h / 6.0, 0.0, 1.0))
 
 func _water() -> void:
+	var tipo := str(tema.get("agua_tipo", "agua"))
+	if tipo == "ninguna":
+		return
 	var mi := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(600, 600)
 	mi.mesh = plane
 	var m := StandardMaterial3D.new()
 	var ca := _tc("agua", "#40a0f2")
-	m.albedo_color = Color(ca.r, ca.g, ca.b, 0.55)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.2
+	match tipo:
+		"lava":
+			m.albedo_color = ca
+			m.emission_enabled = true
+			m.emission = ca
+			m.emission_energy_multiplier = 2.2
+			m.roughness = 0.5
+			mi.position.y = -2.2
+		"nubes":
+			m.albedo_color = Color(ca.r, ca.g, ca.b, 0.9)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mi.position.y = -28.0
+		_:
+			m.albedo_color = Color(ca.r, ca.g, ca.b, 0.55)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.roughness = 0.2
+			mi.position.y = -2.2
 	mi.material_override = m
-	mi.position.y = -2.2
 	add_child(mi)
 
-func _trees(count: int) -> void:
+func _partes(forma: String, def: Dictionary) -> Array:
+	var col := Color(str(def.get("color", "#ffffff")))
+	var emi := float(def.get("emision", 0.0))
+	var alto := float(def.get("alto", 3.0))
+	var radio := float(def.get("radio", 0.6))
+	match forma:
+		"arbol":
+			var tr := CylinderMesh.new()
+			tr.top_radius = 0.15
+			tr.bottom_radius = 0.22
+			tr.height = 1.6
+			tr.material = _toon(_tc("troncos", "#734d33"))
+			var cr := SphereMesh.new()
+			cr.radius = 1.1
+			cr.height = 2.2
+			cr.material = _toon(col, emi)
+			return [{"mesh": tr, "y": 0.8}, {"mesh": cr, "y": 2.4}]
+		"cono":
+			var c := CylinderMesh.new()
+			c.top_radius = 0.0
+			c.bottom_radius = radio
+			c.height = alto
+			c.material = _toon(col, emi)
+			return [{"mesh": c, "y": alto * 0.5}]
+		"pilar":
+			var p := CylinderMesh.new()
+			p.top_radius = radio * 0.8
+			p.bottom_radius = radio
+			p.height = alto
+			p.material = _toon(col, emi)
+			return [{"mesh": p, "y": alto * 0.5}]
+		"coral":
+			var tallo := CylinderMesh.new()
+			tallo.top_radius = 0.1
+			tallo.bottom_radius = 0.14
+			tallo.height = 1.6
+			tallo.material = _toon(col.darkened(0.2), emi * 0.5)
+			var bola := SphereMesh.new()
+			bola.radius = 0.6
+			bola.height = 1.2
+			bola.material = _toon(col, emi)
+			return [{"mesh": tallo, "y": 0.8}, {"mesh": bola, "y": 1.9}]
+	var r := SphereMesh.new()
+	r.radius = 1.0
+	r.height = 2.0
+	r.material = _toon(col, emi)
+	return [{"mesh": r, "y": 0.3}]
+
+## Adornos de la nacion (arboles, corales, pilares, cristales, rocas...) repartidos con MultiMesh. Se definen en progresion.json.
+func _props(perfil: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 11
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.15
-	trunk.bottom_radius = 0.22
-	trunk.height = 1.6
-	trunk.material = _toon(_tc("troncos", "#734d33"))
-	var crown := SphereMesh.new()
-	crown.radius = 1.1
-	crown.height = 2.2
-	crown.material = _toon(_tc("hojas", "#338f47"))
-	var mm_trunk := MultiMesh.new()
-	var mm_crown := MultiMesh.new()
-	for mm in [mm_trunk, mm_crown]:
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.instance_count = count
-	mm_trunk.mesh = trunk
-	mm_crown.mesh = crown
+	rng.seed = int(tema.get("semilla", 7)) * 3 + 1
+	var factor := float(perfil["trees"]) / 130.0
 	var half := GRID * CELL * 0.5 - 6.0
-	for i in count:
-		var x := rng.randf_range(-half, half)
-		var z := rng.randf_range(-half, half)
-		var h := height_at(x, z)
-		if h < -1.0 or h > 6.0 or Vector2(x, z).length() < 8.0:
-			x = 9999.0
-			h = -500.0
-		var s := rng.randf_range(0.8, 1.4)
-		var basis := Basis().scaled(Vector3(s, s, s))
-		mm_trunk.set_instance_transform(i, Transform3D(basis, Vector3(x, h + 0.8 * s, z)))
-		mm_crown.set_instance_transform(i, Transform3D(basis, Vector3(x, h + 2.4 * s, z)))
-	for mm in [mm_trunk, mm_crown]:
-		var inst := MultiMeshInstance3D.new()
-		inst.multimesh = mm
-		add_child(inst)
+	for def in tema.get("props", []):
+		var n := maxi(4, int(float(def["n"]) * factor))
+		var forma := str(def["forma"])
+		var partes := _partes(forma, def)
+		var mms: Array = []
+		for pt in partes:
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.instance_count = n
+			mm.mesh = pt["mesh"]
+			mms.append(mm)
+		var esc: Array = def.get("esc", [1.0, 1.0])
+		var zona := str(def.get("zona", "todo"))
+		for i in n:
+			var x := rng.randf_range(-half, half)
+			var z := rng.randf_range(-half, half)
+			var h := height_at(x, z)
+			var ok := punto_valido(x, z) and Vector2(x, z).length() > 8.0
+			if zona == "bajo" and h > 3.0:
+				ok = false
+			if zona == "alto" and h < 3.0:
+				ok = false
+			var s := rng.randf_range(float(esc[0]), float(esc[1]))
+			var giro := rng.randf() * TAU
+			var b := Basis(Vector3.UP, giro).scaled(Vector3(s, s, s))
+			if forma == "roca":
+				b = Basis(Vector3.UP, giro).scaled(Vector3(s * 1.2, s * 0.6, s))
+			if not ok:
+				x = 9999.0
+				h = -500.0
+			for k in partes.size():
+				var off: float = float(partes[k]["y"]) * s
+				mms[k].set_instance_transform(i, Transform3D(b, Vector3(x, h + off, z)))
+		for mm in mms:
+			var inst := MultiMeshInstance3D.new()
+			inst.multimesh = mm
+			add_child(inst)
+
+## Cielo y ambiente: el eclipse roto, auroras, particulas flotantes y el crater del volcan.
+func _decor(perfil: Dictionary) -> void:
+	cielo = Node3D.new()
+	add_child(cielo)
+	var eq := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(70, 70)
+	eq.mesh = q
+	var sm := ShaderMaterial.new()
+	sm.shader = EclipseShader
+	sm.set_shader_parameter("corona", _tc("corona", "#ffd98a"))
+	eq.material_override = sm
+	eq.position = Vector3(-38.0, 38.0, -95.0)
+	cielo.add_child(eq)
+	var au: Array = tema.get("aurora", [])
+	if au.size() == 2:
+		for k in 3:
+			var m := MeshInstance3D.new()
+			var qq := QuadMesh.new()
+			qq.size = Vector2(220, 55)
+			m.mesh = qq
+			var mt := ShaderMaterial.new()
+			mt.shader = AuroraShader
+			mt.set_shader_parameter("c1", Color(str(au[0])))
+			mt.set_shader_parameter("c2", Color(str(au[1])))
+			m.material_override = mt
+			var ang := deg_to_rad(-140.0 + 60.0 * float(k) + 13.0 * float(k))
+			m.position = Vector3(cos(ang) * 115.0, 42.0 + 6.0 * float(k), sin(ang) * 115.0)
+			cielo.add_child(m)
+			m.look_at(Vector3(0.0, m.global_position.y, 0.0))
+	var amb: Dictionary = tema.get("ambiente", {})
+	if not amb.is_empty() and player != null:
+		var p := CPUParticles3D.new()
+		p.amount = int(float(amb["cantidad"]) * clampf(float(perfil.get("particulas", 24)) / 48.0, 0.4, 2.0))
+		p.lifetime = float(amb["vida"])
+		p.preprocess = p.lifetime
+		p.local_coords = false
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+		p.emission_box_extents = Vector3(26.0, 8.0, 26.0)
+		var g: Array = amb["gravedad"]
+		p.gravity = Vector3(float(g[0]), float(g[1]), float(g[2]))
+		p.initial_velocity_min = 0.0
+		p.initial_velocity_max = 0.3
+		var sph := SphereMesh.new()
+		sph.radius = float(amb["tam"])
+		sph.height = sph.radius * 2.0
+		var pm := StandardMaterial3D.new()
+		pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		pm.albedo_color = Color(str(amb["color"]))
+		sph.material = pm
+		p.mesh = sph
+		p.position = Vector3(0.0, 6.0, 0.0)
+		player.add_child(p)
+	if estilo == "volcan":
+		var cx := 58.0
+		var cz := -48.0
+		var cy := height_at(cx, cz) + 0.6
+		var disco := MeshInstance3D.new()
+		var cil := CylinderMesh.new()
+		cil.top_radius = 7.0
+		cil.bottom_radius = 7.0
+		cil.height = 0.2
+		var lm := StandardMaterial3D.new()
+		lm.albedo_color = _tc("agua", "#ff6a2a")
+		lm.emission_enabled = true
+		lm.emission = _tc("agua", "#ff6a2a")
+		lm.emission_energy_multiplier = 2.5
+		cil.material = lm
+		disco.mesh = cil
+		disco.position = Vector3(cx, cy, cz)
+		add_child(disco)
+		var luz := OmniLight3D.new()
+		luz.light_color = Color("ff7a3a")
+		luz.light_energy = 3.0
+		luz.omni_range = 40.0
+		luz.position = Vector3(cx, cy + 3.0, cz)
+		add_child(luz)
 
 func _player() -> void:
 	player = CharacterBody3D.new()

@@ -13,6 +13,7 @@ const Combatant := preload("res://scripts/combat/combatant.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const SaveGame := preload("res://scripts/progress/save_game.gd")
 const SoundSynth := preload("res://scripts/audio/sound_synth.gd")
+const TerrainStyles := preload("res://scripts/world/terrain_styles.gd")
 
 var _fallos := 0
 var _total := 0
@@ -50,6 +51,7 @@ func _init() -> void:
 	_pruebas_paquetes()
 	_pruebas_combate()
 	_pruebas_progreso()
+	_pruebas_terreno()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -86,7 +88,7 @@ func _pruebas_mundo() -> void:
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
 		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
 		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
-		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))
@@ -160,3 +162,28 @@ func _pruebas_progreso() -> void:
 	for n in ["golpe", "tajo", "habilidad", "gran_poder", "reaccion", "nivel", "dano", "cambio", "muerte", "ui"]:
 		var w := SoundSynth.crear(n)
 		_check("sonido %s generado" % n, w != null and w.data.size() > 100)
+
+func _pruebas_terreno() -> void:
+	var datos = JSON.parse_string(FileAccess.get_file_as_string("res://data/progresion.json"))
+	for id in datos["naciones"]:
+		var tema: Dictionary = datos["naciones"][id]["tema"]
+		var estilo := str(tema["estilo"])
+		var sem := int(tema["semilla"])
+		var n1 := TerrainStyles.ruido(sem, 0.012)
+		var n2 := TerrainStyles.ruido(sem + 1, 0.035)
+		var n3 := TerrainStyles.ruido(sem + 2, 0.02)
+		var ok := true
+		var min_h := 1000.0
+		var max_h := -1000.0
+		for x in range(-90, 91, 15):
+			for z in range(-90, 91, 15):
+				var h := TerrainStyles.altura(estilo, float(x), float(z), n1, n2, n3)
+				if is_nan(h) or is_inf(h):
+					ok = false
+				min_h = minf(min_h, h)
+				max_h = maxf(max_h, h)
+		_check("relieve %s (%s) sin valores invalidos" % [id, estilo], ok)
+		_check("relieve %s tiene variacion" % id, max_h - min_h > 4.0)
+		_check("el inicio de %s es suelo firme" % id, TerrainStyles.altura(estilo, 0.0, 0.0, n1, n2, n3) > -1.0)
+		if estilo == "islas_cielo":
+			_check("el inicio de las islas del cielo esta dentro de la isla", TerrainStyles.mascara(0.0, 0.0, n1, n2) >= TerrainStyles.UMBRAL_ISLA)

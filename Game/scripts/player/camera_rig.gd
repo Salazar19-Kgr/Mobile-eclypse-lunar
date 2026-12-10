@@ -8,7 +8,7 @@ extends Node3D
 
 var target: Node3D
 var controls: Control
-var pitch := -0.35
+var pitch := -0.2
 var arm: SpringArm3D
 var camera: Camera3D
 
