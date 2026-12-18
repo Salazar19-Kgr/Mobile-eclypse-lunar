@@ -120,10 +120,18 @@ func _environment(perfil: Dictionary) -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# La niebla ya no tiñe el cielo (antes lo dejaba casi blanco) y el color se hace mas vivo.
+	env.ambient_light_energy = 0.75
 	env.fog_enabled = true
 	env.fog_light_color = _tc("niebla", "#bfdcff")
-	env.fog_density = float(tema.get("niebla_densidad", 0.004))
+	env.fog_density = float(tema.get("niebla_densidad", 0.004)) * 0.7
+	env.fog_sky_affect = 0.0
 	env.glow_enabled = bool(perfil["glow"])
+	env.glow_intensity = 0.35
+	env.glow_hdr_threshold = 1.4
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.18
+	env.adjustment_contrast = 1.08
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
@@ -132,7 +140,7 @@ func _environment(perfil: Dictionary) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(float(rot[0]), float(rot[1]), float(rot[2]))
 	sun.light_color = Color(str(sol.get("color", "#ffffff")))
-	sun.light_energy = float(sol.get("energia", 1.0))
+	sun.light_energy = float(sol.get("energia", 1.0)) * 0.9
 	sun.shadow_enabled = bool(perfil["shadows"])
 	sun.directional_shadow_max_distance = 60.0
 	add_child(sun)
@@ -500,6 +508,7 @@ func _combate(perfil: Dictionary) -> void:
 		nombres.append(p["nombre"])
 		colores.append(Color(str(cfg["elementos"][p["elemento"]]["color"])))
 	hud.crear_equipo(nombres, colores)
+	hud.set_jugador(player)
 	combate = PlayerCombat.new()
 	add_child(combate)
 	player.combate = combate

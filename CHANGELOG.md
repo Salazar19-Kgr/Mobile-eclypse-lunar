@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.15.0
+- Titulo y bienvenida con el arte clave de Pablo y estilo comun de interfaz.
+- HUD rehecho: radar, equipo a la derecha, botones redondos, moneda en pastilla.
+- Mundo menos lavado: la niebla ya no tine el cielo, auroras mas suaves, mas color.
+- Documentation/INTERFAZ.md con lo aplicado y lo pendiente.
+
 ## 0.14.3
 - Arreglo del titulo en el APK: las pantallas a pantalla completa ahora toman el tamano real (antes quedaban con tamano 0 y se veian cortadas y sin fondo).
 

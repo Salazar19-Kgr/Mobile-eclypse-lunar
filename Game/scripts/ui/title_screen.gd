@@ -3,6 +3,8 @@ extends Control
 
 signal elegido(opcion)
 
+const UiEstilo := preload("res://scripts/ui/ui_estilo.gd")
+const ARTE := "res://art/menu/arte_clave.jpg"
 const COLORES := [Color("3fb8ff"), Color("9fe8ff"), Color("ff6b4a"), Color("7dffc8"), Color("e0a85c"), Color("8fe35c")]
 const PROLOGO := [
 	"Cada mil años la Luna cruza ante el Corazón del Cielo, y el mundo contiene el aliento.",
@@ -20,6 +22,8 @@ var _panel: VBoxContainer
 var _texto: Label
 var _nombre: LineEdit
 var _btn_nuevo: Button
+var _arte: TextureRect
+var _vel: ColorRect
 
 func configurar(hay_guardado: bool) -> void:
 	_hay_guardado = hay_guardado
@@ -28,31 +32,49 @@ func configurar(hay_guardado: bool) -> void:
 	rng.seed = 5
 	for k in 90:
 		_estrellas.append(Vector2(rng.randf(), rng.randf()))
+	# Arte clave (hecho por Pablo) de fondo; si no esta, se dibuja el cielo de siempre.
+	if ResourceLoader.exists(ARTE):
+		_arte = TextureRect.new()
+		_arte.texture = load(ARTE)
+		_arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_arte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_arte)
+		var sombra := ColorRect.new()
+		sombra.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		sombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sombra.color = Color(0.02, 0.03, 0.12, 0.18)
+		add_child(sombra)
+	_vel = ColorRect.new()
+	_vel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_vel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vel.color = Color(0.0, 0.0, 0.0, 0.0)
+	add_child(_vel)
 	var titulo := Label.new()
 	titulo.text = "MOBILE ECLYPSE LUNAR"
-	titulo.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	titulo.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	titulo.offset_top = 40.0
-	titulo.add_theme_font_size_override("font_size", 44)
+	titulo.position = Vector2(36, 24)
+	titulo.add_theme_font_size_override("font_size", 46)
 	titulo.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8))
-	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.15, 0.4))
-	titulo.add_theme_constant_override("outline_size", 10)
+	titulo.add_theme_color_override("font_outline_color", Color(0.1, 0.15, 0.45))
+	titulo.add_theme_constant_override("outline_size", 12)
 	add_child(titulo)
 	var sub := Label.new()
 	sub.text = "KRYPTON ECOSYSTEM"
-	sub.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	sub.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	sub.offset_top = 100.0
-	sub.modulate = Color(0.75, 0.85, 1.0, 0.8)
+	sub.position = Vector2(40, 84)
+	sub.add_theme_color_override("font_color", Color(0.85, 0.92, 1.0))
+	sub.add_theme_color_override("font_outline_color", Color(0.05, 0.08, 0.3))
+	sub.add_theme_constant_override("outline_size", 6)
 	add_child(sub)
 	_panel = VBoxContainer.new()
-	_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_panel.offset_left = -170.0
-	_panel.offset_right = 170.0
-	_panel.offset_top = -280.0
-	_panel.offset_bottom = -50.0
+	_panel.offset_left = -400.0
+	_panel.offset_right = -36.0
+	_panel.offset_top = -300.0
+	_panel.offset_bottom = -36.0
+	_panel.alignment = BoxContainer.ALIGNMENT_END
 	_panel.add_theme_constant_override("separation", 14)
 	add_child(_panel)
 	_texto = Label.new()
@@ -71,7 +93,8 @@ func _boton(texto: String, accion: Callable) -> Button:
 	var b := Button.new()
 	b.text = texto
 	b.custom_minimum_size = Vector2(0, 64)
-	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 22)
+	UiEstilo.boton(b, Color(0.05, 0.09, 0.26, 0.86), UiEstilo.ORO, 32)
 	b.pressed.connect(accion)
 	_panel.add_child(b)
 	return b
@@ -102,6 +125,7 @@ func _nuevo() -> void:
 	_nombre.text = "Portador"
 	_nombre.max_length = 16
 	_nombre.custom_minimum_size = Vector2(0, 60)
+	_nombre.add_theme_font_size_override("font_size", 22)
 	_nombre.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_panel.add_child(_nombre)
 	_boton("Comenzar", _prologo)
@@ -109,6 +133,7 @@ func _nuevo() -> void:
 func _prologo() -> void:
 	_fase = "prologo"
 	_i = 0
+	_vel.color = Color(0.0, 0.0, 0.05, 0.62)
 	_limpiar()
 	_mostrar_linea()
 
@@ -136,6 +161,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	if _arte != null:
+		return
 	var tam := get_size()
 	var bandas := 16
 	for k in bandas:

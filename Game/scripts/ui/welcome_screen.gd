@@ -4,6 +4,8 @@ extends Control
 
 signal listo(eleccion)
 
+const UiEstilo := preload("res://scripts/ui/ui_estilo.gd")
+const ARTE := "res://art/menu/arte_clave.jpg"
 const TIPOS := {"sword": "Espada", "spear": "Lanza", "bow": "Arco", "catalyst": "Catalizador"}
 
 var _pjs := {}
@@ -30,6 +32,14 @@ func configurar(personajes: Array, armas: Dictionary, regalo: Dictionary, elemen
 	fondo.color = Color(0.03, 0.04, 0.12)
 	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
+	if ResourceLoader.exists(ARTE):
+		var arte := TextureRect.new()
+		arte.texture = load(ARTE)
+		arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		arte.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		arte.modulate = Color(0.35, 0.4, 0.6)
+		add_child(arte)
 	var margen := MarginContainer.new()
 	margen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	for lado in ["left", "right", "top", "bottom"]:
@@ -58,7 +68,8 @@ func configurar(personajes: Array, armas: Dictionary, regalo: Dictionary, elemen
 	raiz.add_child(_info)
 	_btn = Button.new()
 	_btn.custom_minimum_size = Vector2(0, 64)
-	_btn.focus_mode = Control.FOCUS_NONE
+	_btn.add_theme_font_size_override("font_size", 24)
+	UiEstilo.boton(_btn, Color(0.5, 0.36, 0.08, 0.95), UiEstilo.ORO, 32)
 	_btn.pressed.connect(_siguiente)
 	raiz.add_child(_btn)
 	_mostrar()
@@ -86,9 +97,15 @@ func _rejilla(opciones: Array, multiple: bool) -> void:
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.text = _texto(str(id))
-		b.custom_minimum_size = Vector2(0, 118)
+		b.add_theme_font_size_override("font_size", 18)
+		b.add_theme_stylebox_override("normal", UiEstilo.caja(Color(0.05, 0.09, 0.24, 0.9), Color(0.5, 0.6, 0.9), 18))
+		b.add_theme_stylebox_override("hover", UiEstilo.caja(Color(0.08, 0.13, 0.34, 0.95), UiEstilo.ORO, 18))
+		b.add_theme_stylebox_override("pressed", UiEstilo.caja(Color(0.45, 0.33, 0.08, 0.95), Color.WHITE, 18, 4))
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.custom_minimum_size = Vector2(0, 130)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.self_modulate = Color(str(_elementos.get(str(_pjs[id]["elemento"]), {}).get("color", "#ffffff"))).lightened(0.3)
+		b.add_theme_color_override("font_color", Color(str(_elementos.get(str(_pjs[id]["elemento"]), {}).get("color", "#ffffff"))).lightened(0.35))
+		b.add_theme_color_override("font_pressed_color", Color.WHITE)
 		var ident := str(id)
 		b.toggled.connect(func(on: bool) -> void:
 			if multiple:

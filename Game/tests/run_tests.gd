@@ -90,7 +90,7 @@ func _pruebas_mundo() -> void:
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
 		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
 		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
-		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://scripts/ui/welcome_screen.gd", "res://scripts/progress/welcome_gifts.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd"]
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://scripts/ui/welcome_screen.gd", "res://scripts/progress/welcome_gifts.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd", "res://scripts/ui/ui_estilo.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))

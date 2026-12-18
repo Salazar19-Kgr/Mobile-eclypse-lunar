@@ -208,3 +208,18 @@ test('invitado: el boton temporal existe y usa archivo aparte', () => {
   assert.match(t, /invitado/i);
   assert.match(g, /RUTA_INVITADO/);
 });
+
+test('interfaz: arte clave presente y el HUD conserva su contrato', () => {
+  assert.ok(readFileSync(new URL('../Game/art/menu/arte_clave.jpg', import.meta.url)).length > 100000);
+  const h = readFileSync(new URL('../Game/scripts/ui/combat_hud.gd', import.meta.url), 'utf8');
+  for (const n of ['signal atacar', 'signal habilidad', 'signal gran_poder', 'signal saltar', 'signal cambiar', 'signal ascender', 'signal libros', 'signal viajar',
+    'func set_vida', 'func set_energia', 'func set_enfriamiento', 'func set_botin', 'func set_gemas', 'func crear_equipo', 'func set_miembro',
+    'func marcar_activo', 'func set_progreso', 'func crear_viaje', 'func set_nivel_prom', 'func set_jugador']) {
+    assert.ok(h.includes(n), n);
+  }
+});
+
+test('entorno: la niebla no tine el cielo', () => {
+  const w = readFileSync(new URL('../Game/scripts/world/prototype_world.gd', import.meta.url), 'utf8');
+  assert.match(w, /fog_sky_affect = 0\.0/);
+});
