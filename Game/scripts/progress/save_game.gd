@@ -13,7 +13,7 @@ static func existe(ruta: String = RUTA) -> bool:
 	return FileAccess.file_exists(ruta)
 
 func nuevo(nombre: String) -> void:
-	data = {"version": 1, "nombre": nombre, "miembros": {}, "monedas": 0, "libros": 0, "eclypsegemas": 0, "equipo": [], "coleccion": [], "bienvenida_hecha": false, "derrotados": {}}
+	data = {"version": 1, "nombre": nombre, "miembros": {}, "monedas": 0, "libros": 0, "eclypsegemas": 0, "equipo": [], "coleccion": [], "bienvenida_hecha": false, "derrotados": {}, "misiones": {"completadas": [], "progreso": {}}, "deseos": {}, "eventos": {}, "tiradas": 0, "armas_inv": {}, "copias": {}}
 
 func cargar(ruta: String = RUTA) -> bool:
 	if not FileAccess.file_exists(ruta):

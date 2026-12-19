@@ -46,6 +46,8 @@ func _ready() -> void:
 	_ui = LumiUI.new()
 	add_child(_ui)
 	_ui.linea_mostrada.connect(func(_id: String, _emocion: String, accion: String) -> void:
+		if _world != null and _world.quests != null:
+			_world.quests.hablar("lumi")
 		if accion != "" and _world != null and _world.companion != null:
 			_world.companion.play_action(accion))
 	_crear_mundo()

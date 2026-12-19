@@ -15,6 +15,9 @@ const SaveGame := preload("res://scripts/progress/save_game.gd")
 const SoundSynth := preload("res://scripts/audio/sound_synth.gd")
 const TerrainStyles := preload("res://scripts/world/terrain_styles.gd")
 const WelcomeGifts := preload("res://scripts/progress/welcome_gifts.gd")
+const Gacha := preload("res://scripts/progress/gacha.gd")
+const EventManager := preload("res://scripts/progress/event_manager.gd")
+const QuestManager := preload("res://scripts/progress/quest_manager.gd")
 
 var _fallos := 0
 var _total := 0
@@ -54,6 +57,7 @@ func _init() -> void:
 	_pruebas_progreso()
 	_pruebas_terreno()
 	_pruebas_bienvenida()
+	_pruebas_sistemas()
 	print("%d pruebas, %d fallos" % [_total, _fallos])
 	quit(1 if _fallos > 0 else 0)
 
@@ -90,7 +94,7 @@ func _pruebas_mundo() -> void:
 		"res://scripts/player/camera_rig.gd", "res://scripts/ui/touch_controls.gd", "res://scripts/lumi/lumi_companion.gd",
 		"res://scripts/lumi/lumi_ui.gd", "res://scripts/content/pack_downloader.gd", "res://scripts/content/boot_screen.gd",
 		"res://scripts/combat/vfx.gd", "res://scripts/combat/enemy.gd", "res://scripts/combat/player_combat.gd",
-		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://scripts/ui/welcome_screen.gd", "res://scripts/progress/welcome_gifts.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd", "res://scripts/ui/ui_estilo.gd"]
+		"res://scripts/combat/cinematic_player.gd", "res://scripts/combat/character_model.gd", "res://scripts/world/terrain_styles.gd", "res://scripts/ui/welcome_screen.gd", "res://scripts/progress/welcome_gifts.gd", "res://shaders/eclipse.gdshader", "res://shaders/aurora.gdshader", "res://scripts/combat/enemy_spawner.gd", "res://scripts/audio/audio_manager.gd", "res://scripts/ui/title_screen.gd", "res://scripts/ui/combat_hud.gd", "res://scripts/ui/ui_estilo.gd", "res://scripts/progress/quest_manager.gd", "res://scripts/progress/gacha.gd", "res://scripts/progress/event_manager.gd", "res://scripts/ui/menu_screen.gd"]
 	for sp in scripts:
 		_check("el script carga sin errores: " + sp, load(sp) != null)
 	_check("el shader existe", ResourceLoader.exists("res://shaders/toon.gdshader"))
@@ -210,3 +214,55 @@ func _pruebas_bienvenida() -> void:
 	_check("un rechazo no entrega nada", int(h.data["eclypsegemas"]) == 0 and not bool(h.data["bienvenida_hecha"]))
 	var st := Progression.stats({"vida": 1000, "ataque": 26, "defensa": 60}, 1, 0, {}, 8.0)
 	_check("el arma suma ataque", st["ataque"] == 34.0)
+
+
+func _leer(ruta: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(ruta))
+
+func _pruebas_sistemas() -> void:
+	var bn := _leer("res://data/banners.json")
+	var p: Dictionary = bn["parametros"]
+	_check("deseos: tiro 60 sin 5 estrellas es 5 estrellas", Gacha.rareza(59, 0, 0.999, p) == 5)
+	_check("deseos: sin suerte nunca pasa del tiro 60", Gacha.rareza(58, 0, 0.999, p) != 5)
+	_check("deseos: cada 10 sale un 4 estrellas", Gacha.rareza(0, 9, 0.999, p) == 4)
+	_check("deseos: tiro normal malo es 2 estrellas", Gacha.rareza(0, 0, 0.999, p) == 2)
+	var g := SaveGame.new()
+	g.nuevo("T")
+	g.data["eclypsegemas"] = 450
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var res := Gacha.tirar(g, bn["banners"][0], bn, 10, rng)
+	_check("deseos: 10 tiros cuestan 450 y devuelven 10", res.size() == 10 and int(g.data["eclypsegemas"]) == 0)
+	_check("deseos: sin gemas no tira", Gacha.tirar(g, bn["banners"][0], bn, 1, rng).is_empty())
+	g.data["tiradas"] = 2
+	_check("deseos: las tiradas gratis se usan primero", Gacha.costo_gemas(g, 2, p) == 0)
+	var ev: Dictionary = _leer("res://data/eventos.json")["eventos"][0]
+	var s := SaveGame.new()
+	s.nuevo("E")
+	var dia := 86400.0
+	var t0 := 1000000.0
+	EventManager.estado(s, ev["id"], t0)
+	_check("eventos: el dia 1 se puede reclamar", 1 in EventManager.reclamables(ev, EventManager.estado(s, ev["id"], t0), t0, dia))
+	var t5 := t0 + 4.5 * dia
+	_check("eventos: los dias perdidos se recuperan", EventManager.reclamables(ev, EventManager.estado(s, ev["id"], t0), t5, dia).size() == 5)
+	var r := EventManager.reclamar(s, ev, 1, t5, dia)
+	_check("eventos: reclamar da gemas", int(r.get("eclypsegemas", 0)) > 0 and int(s.data["eclypsegemas"]) == int(r["eclypsegemas"]))
+	_check("eventos: no se reclama dos veces", EventManager.reclamar(s, ev, 1, t5, dia).is_empty())
+	var tfin := t0 + (float(ev["duracion_dias"]) + 5.0) * dia
+	_check("eventos: tras terminar, en gracia aun se reclama", 30 in EventManager.reclamables(ev, EventManager.estado(s, ev["id"], t0), tfin, dia))
+	var tmuy := t0 + (float(ev["duracion_dias"]) + float(ev["gracia_dias"]) + 2.0) * dia
+	_check("eventos: pasada la gracia se cierra", EventManager.reclamables(ev, EventManager.estado(s, ev["id"], t0), tmuy, dia).is_empty())
+	var q := QuestManager.new()
+	var m := SaveGame.new()
+	m.nuevo("Q")
+	q.setup(m, {"misiones": [
+		{"id": "a", "nacion": "lunaria", "titulo": "A", "objetivo": {"tipo": "hablar", "con": "lumi"}, "recompensa": {"eclypsegemas": 10, "monedas": 5, "libros": 1}},
+		{"id": "b", "nacion": "lunaria", "titulo": "B", "objetivo": {"tipo": "derrotar", "nacion": "lunaria", "cantidad": 2}, "recompensa": {"eclypsegemas": 20, "monedas": 0, "libros": 0}}]})
+	_check("misiones: empieza en la primera", q.actual()["id"] == "a")
+	q.derrotado("lunaria", false)
+	_check("misiones: no avanza sin cumplir", q.actual()["id"] == "a")
+	q.hablar("lumi")
+	_check("misiones: hablar completa y da recompensa", q.actual()["id"] == "b" and int(m.data["eclypsegemas"]) == 10)
+	q.derrotado("lunaria", false)
+	q.derrotado("lunaria", false)
+	_check("misiones: derrotar 2 completa la ultima", q.actual().is_empty() and int(m.data["eclypsegemas"]) == 30)

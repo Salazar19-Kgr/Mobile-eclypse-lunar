@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "nota": "Misiones principales generadas desde historia.json. Un objetivo por mision. Tipos: hablar, viajar, derrotar, nivel, jefe. Provisional sin equilibrar.",
+ "misiones": [
+  {
+   "id": "lunaria_01",
+   "nacion": "lunaria",
+   "capitulo": "Capítulo 1: La luz del claro",
+   "titulo": "Despertar en Alba Silente",
+   "resumen": "Lumi te encuentra y te explica la marca de tu mano.",
+   "objetivo": {
+    "tipo": "hablar",
+    "con": "lumi"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 60,
+    "libros": 3
+   }
+  },
+  {
+   "id": "lunaria_02",
+   "nacion": "lunaria",
+   "capitulo": "Capítulo 1: La luz del claro",
+   "titulo": "La luz que se apagó en el claro",
+   "resumen": "Las flores dejaron de brillar y el lago espejo está turbio.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "lunaria",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 120,
+    "libros": 4
+   }
+  },
+  {
+   "id": "lunaria_03",
+   "nacion": "lunaria",
+   "capitulo": "Capítulo 1: La luz del claro",
+   "titulo": "Raíces que recuerdan",
+   "resumen": "Los árboles guardan la memoria del último eclipse.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 11
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 180,
+    "libros": 5
+   }
+  },
+  {
+   "id": "lunaria_04",
+   "nacion": "lunaria",
+   "capitulo": "Capítulo 1: La luz del claro",
+   "titulo": "Selenia y la Esquirla del Claro",
+   "resumen": "La Regente confía en ti y te entrega la primera Esquirla.",
+   "objetivo": {
+    "tipo": "jefe",
+    "nacion": "lunaria"
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 240,
+    "libros": 10
+   }
+  },
+  {
+   "id": "marevia_01",
+   "nacion": "marevia",
+   "capitulo": "Capítulo 2: La marea inmóvil",
+   "titulo": "Llegada a Puerto Nácar",
+   "resumen": "El puerto está parado: las mareas ya no suben ni bajan.",
+   "objetivo": {
+    "tipo": "viajar",
+    "nacion": "marevia"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 840,
+    "libros": 3
+   }
+  },
+  {
+   "id": "marevia_02",
+   "nacion": "marevia",
+   "capitulo": "Capítulo 2: La marea inmóvil",
+   "titulo": "Las mareas se detienen",
+   "resumen": "Un faro dañado guarda la pista del origen.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "marevia",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 900,
+    "libros": 4
+   }
+  },
+  {
+   "id": "marevia_03",
+   "nacion": "marevia",
+   "capitulo": "Capítulo 2: La marea inmóvil",
+   "titulo": "El arrecife que canta",
+   "resumen": "El coral enmudeció, y solo tú puedes oírlo de nuevo.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 23
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 960,
+    "libros": 5
+   }
+  },
+  {
+   "id": "marevia_04",
+   "nacion": "marevia",
+   "capitulo": "Capítulo 2: La marea inmóvil",
+   "titulo": "Asaltantes de arrecife",
+   "resumen": "Unos saqueadores buscan la Esquirla en las cuevas.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "marevia",
+    "cantidad": 10
+   },
+   "recompensa": {
+    "eclypsegemas": 90,
+    "monedas": 1020,
+    "libros": 6
+   }
+  },
+  {
+   "id": "marevia_05",
+   "nacion": "marevia",
+   "capitulo": "Capítulo 2: La marea inmóvil",
+   "titulo": "Orsolo y la Esquirla de la Marea",
+   "resumen": "El Almirante pone a prueba tu valor.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "marevia",
+    "cantidad": 20
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 1080,
+    "libros": 11
+   }
+  },
+  {
+   "id": "zefirra_01",
+   "nacion": "zefirra",
+   "capitulo": "Capítulo 3: Puentes sin viento",
+   "titulo": "Puentes sin viento",
+   "resumen": "Las corrientes de aire se detuvieron y nadie puede planear.",
+   "objetivo": {
+    "tipo": "viajar",
+    "nacion": "zefirra"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 1800,
+    "libros": 3
+   }
+  },
+  {
+   "id": "zefirra_02",
+   "nacion": "zefirra",
+   "capitulo": "Capítulo 3: Puentes sin viento",
+   "titulo": "La veleta antigua",
+   "resumen": "Una veleta olvidada marca el camino a las cumbres.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "zefirra",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 1860,
+    "libros": 4
+   }
+  },
+  {
+   "id": "zefirra_03",
+   "nacion": "zefirra",
+   "capitulo": "Capítulo 3: Puentes sin viento",
+   "titulo": "Cartas entre las nubes",
+   "resumen": "Los mensajeros cuentan lo que vieron caer del cielo.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 39
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 1920,
+    "libros": 5
+   }
+  },
+  {
+   "id": "zefirra_04",
+   "nacion": "zefirra",
+   "capitulo": "Capítulo 3: Puentes sin viento",
+   "titulo": "El remolino hambriento",
+   "resumen": "Un espíritu del viento se llevó la corriente.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "zefirra",
+    "cantidad": 10
+   },
+   "recompensa": {
+    "eclypsegemas": 90,
+    "monedas": 1980,
+    "libros": 6
+   }
+  },
+  {
+   "id": "zefirra_05",
+   "nacion": "zefirra",
+   "capitulo": "Capítulo 3: Puentes sin viento",
+   "titulo": "Aldara y la Esquirla de los Alisios",
+   "resumen": "La Voz de los Alisios te enseña a volar con el viento.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "zefirra",
+    "cantidad": 20
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 2040,
+    "libros": 11
+   }
+  },
+  {
+   "id": "tectara_01",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "Bajando a la Forja Geoda",
+   "resumen": "La ciudad de roca guarda un secreto en lo profundo.",
+   "objetivo": {
+    "tipo": "viajar",
+    "nacion": "tectara"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 2760,
+    "libros": 3
+   }
+  },
+  {
+   "id": "tectara_02",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "Cristales que cantan",
+   "resumen": "Los cristales reaccionan a tu marca.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "tectara",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 2820,
+    "libros": 4
+   }
+  },
+  {
+   "id": "tectara_03",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "El eco del cañón rojo",
+   "resumen": "Algo responde desde el fondo del cañón.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 51
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 2880,
+    "libros": 5
+   }
+  },
+  {
+   "id": "tectara_04",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "La mina cerrada",
+   "resumen": "Una mina sellada tiene señales de la Orden del Velo.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "tectara",
+    "cantidad": 10
+   },
+   "recompensa": {
+    "eclypsegemas": 90,
+    "monedas": 2940,
+    "libros": 6
+   }
+  },
+  {
+   "id": "tectara_05",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "Constructos de cantera",
+   "resumen": "Las máquinas de la cantera ya no obedecen.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 56
+   },
+   "recompensa": {
+    "eclypsegemas": 100,
+    "monedas": 3000,
+    "libros": 7
+   }
+  },
+  {
+   "id": "tectara_06",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "El sello de la veta",
+   "resumen": "Un sello antiguo debe romperse con cuidado.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "tectara",
+    "cantidad": 14
+   },
+   "recompensa": {
+    "eclypsegemas": 110,
+    "monedas": 3060,
+    "libros": 8
+   }
+  },
+  {
+   "id": "tectara_07",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "Un derrumbe sospechoso",
+   "resumen": "Alguien provocó el derrumbe a propósito.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 61
+   },
+   "recompensa": {
+    "eclypsegemas": 120,
+    "monedas": 3120,
+    "libros": 9
+   }
+  },
+  {
+   "id": "tectara_08",
+   "nacion": "tectara",
+   "capitulo": "Capítulo 4: Bajo la roca",
+   "titulo": "Brogan y la Esquirla de la Veta",
+   "resumen": "El Maestro de la Veta cede su Esquirla tras un duelo honesto.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "tectara",
+    "cantidad": 26
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 3180,
+    "libros": 14
+   }
+  },
+  {
+   "id": "pirakar_01",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "Ceniza sobre Brasa Alta",
+   "resumen": "La ciudad vive bajo una nube de ceniza.",
+   "objetivo": {
+    "tipo": "viajar",
+    "nacion": "pirakar"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 3720,
+    "libros": 3
+   }
+  },
+  {
+   "id": "pirakar_02",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "El río que se enciende",
+   "resumen": "La lava cambió de curso y amenaza los barrios bajos.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "pirakar",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 3780,
+    "libros": 4
+   }
+  },
+  {
+   "id": "pirakar_03",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "La forja apagada",
+   "resumen": "La gran forja dejó de arder por primera vez.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 68
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 3840,
+    "libros": 5
+   }
+  },
+  {
+   "id": "pirakar_04",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "Espíritus de ceniza",
+   "resumen": "Seres de ceniza vagan por las calles.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "pirakar",
+    "cantidad": 10
+   },
+   "recompensa": {
+    "eclypsegemas": 90,
+    "monedas": 3900,
+    "libros": 6
+   }
+  },
+  {
+   "id": "pirakar_05",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "El torneo de la caldera",
+   "resumen": "Para ver a la Soberana debes ganar el torneo.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 73
+   },
+   "recompensa": {
+    "eclypsegemas": 100,
+    "monedas": 3960,
+    "libros": 7
+   }
+  },
+  {
+   "id": "pirakar_06",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "Obsidiana robada",
+   "resumen": "La Orden del Velo robó el corazón de obsidiana.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "pirakar",
+    "cantidad": 14
+   },
+   "recompensa": {
+    "eclypsegemas": 110,
+    "monedas": 4020,
+    "libros": 8
+   }
+  },
+  {
+   "id": "pirakar_07",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "Noche de fuego",
+   "resumen": "La ciudad se enciende y defiende sus calles.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 79
+   },
+   "recompensa": {
+    "eclypsegemas": 120,
+    "monedas": 4080,
+    "libros": 9
+   }
+  },
+  {
+   "id": "pirakar_08",
+   "nacion": "pirakar",
+   "capitulo": "Capítulo 5: Brasas",
+   "titulo": "Iskra y la Esquirla de la Caldera",
+   "resumen": "La Soberana te entrega la Esquirla y se une a tu viaje.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "pirakar",
+    "cantidad": 26
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 4140,
+    "libros": 14
+   }
+  },
+  {
+   "id": "hielmark_01",
+   "nacion": "hielmark",
+   "capitulo": "Capítulo 6: Auroras heladas",
+   "titulo": "Cumbres sin aurora",
+   "resumen": "Las auroras se apagaron y el frío es más duro.",
+   "objetivo": {
+    "tipo": "viajar",
+    "nacion": "hielmark"
+   },
+   "recompensa": {
+    "eclypsegemas": 60,
+    "monedas": 4800,
+    "libros": 3
+   }
+  },
+  {
+   "id": "hielmark_02",
+   "nacion": "hielmark",
+   "capitulo": "Capítulo 6: Auroras heladas",
+   "titulo": "La cueva azul",
+   "resumen": "Una cueva de hielo guarda un recuerdo de Lumi.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "hielmark",
+    "cantidad": 6
+   },
+   "recompensa": {
+    "eclypsegemas": 70,
+    "monedas": 4860,
+    "libros": 4
+   }
+  },
+  {
+   "id": "hielmark_03",
+   "nacion": "hielmark",
+   "capitulo": "Capítulo 6: Auroras heladas",
+   "titulo": "Ventisca en el fiordo",
+   "resumen": "Una tormenta cierra el único camino.",
+   "objetivo": {
+    "tipo": "nivel",
+    "valor": 90
+   },
+   "recompensa": {
+    "eclypsegemas": 80,
+    "monedas": 4920,
+    "libros": 5
+   }
+  },
+  {
+   "id": "hielmark_04",
+   "nacion": "hielmark",
+   "capitulo": "Capítulo 6: Auroras heladas",
+   "titulo": "El silencio del glaciar",
+   "resumen": "El glaciar crujió y calló: la Orden del Velo está cerca.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "hielmark",
+    "cantidad": 10
+   },
+   "recompensa": {
+    "eclypsegemas": 90,
+    "monedas": 4980,
+    "libros": 6
+   }
+  },
+  {
+   "id": "hielmark_05",
+   "nacion": "hielmark",
+   "capitulo": "Capítulo 6: Auroras heladas",
+   "titulo": "Vesna y la Esquirla del Glaciar",
+   "resumen": "La Guardiana te entrega la sexta Esquirla.",
+   "objetivo": {
+    "tipo": "derrotar",
+    "nacion": "hielmark",
+    "cantidad": 20
+   },
+   "recompensa": {
+    "eclypsegemas": 160,
+    "monedas": 5040,
+    "libros": 11
+   }
+  }
+ ]
+}

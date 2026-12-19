@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.16.0
+- Misiones principales (35), Deseos (gacha sin 50/50, garantia 60, seleccion a los 180), eventos sin perdidas y menu para verlos.
+- Titulo con brillos, estrella fugaz y zoom lento.
+- Suelo menos lavado (colores sRGB corregidos en el shader toon); Lumi ya no tapa los botones de accion.
+- Documentation/BRIEF_CHATGPT.md y MISIONES.md.
+
 ## 0.15.0
 - Titulo y bienvenida con el arte clave de Pablo y estilo comun de interfaz.
 - HUD rehecho: radar, equipo a la derecha, botones redondos, moneda en pastilla.

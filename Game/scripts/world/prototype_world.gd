@@ -11,6 +11,8 @@ const LumiCompanion := preload("res://scripts/lumi/lumi_companion.gd")
 const PlayerCombat := preload("res://scripts/combat/player_combat.gd")
 const EnemyScript := preload("res://scripts/combat/enemy.gd")
 const CombatHud := preload("res://scripts/ui/combat_hud.gd")
+const QuestManager := preload("res://scripts/progress/quest_manager.gd")
+const MenuScreen := preload("res://scripts/ui/menu_screen.gd")
 const EnemySpawner := preload("res://scripts/combat/enemy_spawner.gd")
 const SaveGame := preload("res://scripts/progress/save_game.gd")
 const AudioManager := preload("res://scripts/audio/audio_manager.gd")
@@ -27,6 +29,9 @@ var companion: Node3D
 var camera_rig: Node3D
 var combate: Node
 var hud: CanvasLayer
+var quests
+var _menu
+var _pjs_lista: Array = []
 var audio: Node
 var guardado
 var tema := {}
@@ -543,3 +548,36 @@ func _combate(perfil: Dictionary) -> void:
 	var spawner := EnemySpawner.new()
 	add_child(spawner)
 	spawner.setup(self, player, combate, cfg, ens["enemigos"], prog, guardado, nacion)
+	_misiones(prog, pjs, spawner)
+
+func _misiones(prog: Dictionary, pjs: Dictionary, spawner) -> void:
+	_pjs_lista = pjs.get("personajes", [])
+	quests = QuestManager.new()
+	quests.setup(guardado, _leer_json("res://data/misiones.json"))
+	var refrescar_mision := func() -> void:
+		var m: Dictionary = quests.actual()
+		if m.is_empty():
+			hud.set_mision("", "")
+		else:
+			hud.set_mision(str(m["titulo"]), quests.texto_objetivo(m))
+	quests.mision_cambiada.connect(refrescar_mision)
+	quests.recompensa.connect(func(_g, _m, _l) -> void:
+		combate.botin.emit(int(guardado.data.get("monedas", 0)), int(guardado.data.get("libros", 0)))
+		combate.gemas_cambiadas.emit(int(guardado.data.get("eclypsegemas", 0))))
+	spawner.enemigo_derrotado.connect(quests.derrotado)
+	combate.progreso_cambiado.connect(func(_a, _b, _c, _d, _e, _f, _g) -> void: quests.nivel(combate.nivel_promedio()))
+	quests.viaje(nacion)
+	quests.nivel(combate.nivel_promedio())
+	refrescar_mision.call()
+	hud.menu.connect(func() -> void: _abrir_menu(prog))
+
+func _abrir_menu(prog: Dictionary) -> void:
+	if _menu != null and is_instance_valid(_menu):
+		return
+	_menu = MenuScreen.new()
+	add_child(_menu)
+	_menu.configurar(guardado, quests, _leer_json("res://data/banners.json"), _leer_json("res://data/eventos.json"), _pjs_lista, bool(prog.get("modo_prueba", false)))
+	_menu.recursos_cambiados.connect(func() -> void:
+		combate.botin.emit(int(guardado.data.get("monedas", 0)), int(guardado.data.get("libros", 0)))
+		combate.gemas_cambiadas.emit(int(guardado.data.get("eclypsegemas", 0)))
+		guardado.guardar())

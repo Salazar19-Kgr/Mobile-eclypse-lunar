@@ -12,6 +12,7 @@ signal cambiar(indice)
 signal ascender
 signal libros
 signal viajar(nacion_id)
+signal menu
 
 ## Radar circular: muestra a los enemigos cercanos girando con la camara.
 class Radar extends Control:
@@ -57,6 +58,7 @@ var _monedas := 0
 var _libros_n := 0
 var _gemas := 0
 var _nivel: Label
+var _mision: Label
 var _b_asc: Button
 var _viaje: VBoxContainer
 var _viaje_btns := {}
@@ -108,6 +110,18 @@ func _ready() -> void:
 	b_viaje.button_down.connect(func() -> void:
 		if _viaje != null:
 			_viaje.visible = not _viaje.visible)
+	var b_menu := _lateral("Menú", 328.0)
+	b_menu.button_down.connect(func() -> void: menu.emit())
+	_mision = Label.new()
+	_mision.position = Vector2(180, 126)
+	_mision.custom_minimum_size = Vector2(330, 0)
+	_mision.size = Vector2(330, 0)
+	_mision.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mision.add_theme_font_size_override("font_size", 16)
+	_mision.add_theme_color_override("font_color", Color(1.0, 0.92, 0.65))
+	_mision.add_theme_color_override("font_outline_color", Color(0.02, 0.04, 0.15))
+	_mision.add_theme_constant_override("outline_size", 6)
+	add_child(_mision)
 	var atk := _boton("Atacar", 118.0, 40.0, 40.0, Color(0.55, 0.2, 0.18, 0.9))
 	atk.button_down.connect(func() -> void: atacar.emit())
 	_b_hab = _boton("Habilidad", 88.0, 178.0, 34.0, Color(0.1, 0.3, 0.55, 0.9))
@@ -117,6 +131,10 @@ func _ready() -> void:
 	_b_gp.button_down.connect(func() -> void: gran_poder.emit())
 	var salto := _boton("Saltar", 72.0, 40.0, 172.0, Color(0.12, 0.26, 0.2, 0.9))
 	salto.button_down.connect(func() -> void: saltar.emit())
+
+## Seguimiento de la mision actual bajo el radar.
+func set_mision(titulo: String, objetivo: String) -> void:
+	_mision.text = "" if titulo == "" else "◆ %s\n%s" % [titulo, objetivo]
 
 func set_jugador(n: Node3D) -> void:
 	_radar.jugador = n

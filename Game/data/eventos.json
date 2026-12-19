@@ -20,7 +20,141 @@
         "eclypsegemas": 3000,
         "libros": 40,
         "personaje_4_estrellas_a_eleccion": 1
-      }
+      },
+      "dias": [
+        {
+          "dia": 1,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 2,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 3,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 4,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 5,
+          "eclypsegemas": 60,
+          "monedas": 1500
+        },
+        {
+          "dia": 6,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 7,
+          "eclypsegemas": 60,
+          "libros": 10
+        },
+        {
+          "dia": 8,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 9,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 10,
+          "eclypsegemas": 60,
+          "monedas": 1500
+        },
+        {
+          "dia": 11,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 12,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 13,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 14,
+          "eclypsegemas": 60,
+          "libros": 10
+        },
+        {
+          "dia": 15,
+          "eclypsegemas": 60,
+          "monedas": 1500,
+          "tiradas": 5
+        },
+        {
+          "dia": 16,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 17,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 18,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 19,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 20,
+          "eclypsegemas": 60,
+          "monedas": 1500
+        },
+        {
+          "dia": 21,
+          "eclypsegemas": 60,
+          "libros": 10
+        },
+        {
+          "dia": 22,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 23,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 24,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 25,
+          "eclypsegemas": 60,
+          "monedas": 1500
+        },
+        {
+          "dia": 26,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 27,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 28,
+          "eclypsegemas": 60,
+          "libros": 10
+        },
+        {
+          "dia": 29,
+          "eclypsegemas": 60
+        },
+        {
+          "dia": 30,
+          "eclypsegemas": 300,
+          "tiradas": 10,
+          "libros": 20
+        }
+      ]
     },
     {
       "id": "caceria_de_esquirlas",
@@ -67,5 +201,7 @@
         "tiradas_gratis": 3
       }
     }
-  ]
+  ],
+  "segundos_por_dia": 86400,
+  "segundos_por_dia_prueba": 300
 }

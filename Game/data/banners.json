@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "nota": "Deseos provisionales. Sin 50/50: el 5 estrellas destacado siempre sale. Garantia suave desde el tiro 45.",
+ "parametros": {
+  "coste_tirada": 45,
+  "prob_5": 0.006,
+  "prob_4": 0.051,
+  "garantia_5": 60,
+  "suave_desde": 45,
+  "suave_sube": 0.06,
+  "garantia_4": 10,
+  "seleccion_permanente": 180,
+  "prob_destacado_4": 0.5
+ },
+ "armas_generales": {
+  "2": [
+   {
+    "id": "hoja_de_novato",
+    "tipo": "sword"
+   },
+   {
+    "id": "lanza_de_novato",
+    "tipo": "spear"
+   },
+   {
+    "id": "arco_de_novato",
+    "tipo": "bow"
+   },
+   {
+    "id": "libro_de_novato",
+    "tipo": "catalyst"
+   }
+  ],
+  "4": [
+   {
+    "id": "hoja_de_guardia",
+    "tipo": "sword"
+   },
+   {
+    "id": "lanza_de_guardia",
+    "tipo": "spear"
+   },
+   {
+    "id": "arco_de_guardia",
+    "tipo": "bow"
+   },
+   {
+    "id": "libro_de_guardia",
+    "tipo": "catalyst"
+   }
+  ],
+  "5": [
+   {
+    "id": "hoja_gloriosa",
+    "tipo": "sword"
+   },
+   {
+    "id": "lanza_gloriosa",
+    "tipo": "spear"
+   },
+   {
+    "id": "arco_glorioso",
+    "tipo": "bow"
+   },
+   {
+    "id": "libro_glorioso",
+    "tipo": "catalyst"
+   }
+  ]
+ },
+ "banners": [
+  {
+   "id": "eclipse_inicial",
+   "nombre": "Eclipse del viajero",
+   "tipo": "personaje",
+   "destacado_5": "iskra_dorrel",
+   "destacados_4": [
+    "selenia_vael",
+    "orsolo_marek",
+    "brogan_tull"
+   ],
+   "duracion_dias": 51
+  },
+  {
+   "id": "viento_alto",
+   "nombre": "Cumbre del Alisio",
+   "tipo": "personaje",
+   "destacado_5": "aldara_quinn",
+   "destacados_4": [
+    "mirel_zandra",
+    "taro_quill",
+    "nesta_frey"
+   ],
+   "duracion_dias": 51
+  },
+  {
+   "id": "escarcha_eterna",
+   "nombre": "Escarcha eterna",
+   "tipo": "personaje",
+   "destacado_5": "vesna_holt",
+   "destacados_4": [
+    "selenia_vael",
+    "orsolo_marek",
+    "brogan_tull"
+   ],
+   "duracion_dias": 51
+  },
+  {
+   "id": "permanente",
+   "nombre": "Camino de las Esquirlas",
+   "tipo": "permanente",
+   "pool_5": [
+    "portador",
+    "aldara_quinn",
+    "iskra_dorrel",
+    "vesna_holt"
+   ],
+   "pool_4": [
+    "selenia_vael",
+    "orsolo_marek",
+    "brogan_tull",
+    "mirel_zandra",
+    "taro_quill",
+    "nesta_frey"
+   ]
+  }
+ ]
+}

@@ -23,6 +23,46 @@ var _texto: Label
 var _nombre: LineEdit
 var _btn_nuevo: Button
 var _arte: TextureRect
+var _brillos: Control
+
+## Capa de efectos: luna que pulsa, motas de luz que suben y una estrella fugaz.
+class Brillos extends Control:
+	var t := 0.0
+	var motas: Array = []
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 11
+		for i in 70:
+			motas.append(Vector4(rng.randf(), rng.randf(), rng.randf_range(0.01, 0.045), rng.randf() * TAU))
+		var mat := CanvasItemMaterial.new()
+		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		material = mat
+
+	func _process(d: float) -> void:
+		t += d
+		queue_redraw()
+
+	func _draw() -> void:
+		var s := size
+		var luna := Vector2(s.x * 0.66, s.y * 0.14)
+		var pulso := 0.5 + 0.5 * sin(t * 1.3)
+		for k in 6:
+			draw_circle(luna, s.y * (0.06 + 0.035 * k) * (1.0 + 0.05 * pulso), Color(0.7, 0.8, 1.0, (0.07 - 0.01 * k) * (0.7 + 0.5 * pulso)))
+		for m in motas:
+			var mv: Vector4 = m
+			var y := fposmod(mv.y - t * mv.z, 1.0)
+			var x := mv.x + sin(t * 0.6 + mv.w) * 0.012
+			var a := clampf(0.35 + 0.45 * sin(t * 2.0 + mv.w * 3.0), 0.0, 1.0)
+			draw_circle(Vector2(x * s.x, y * s.y), 1.6 + 1.8 * fmod(mv.w, 1.0), Color(0.85, 0.92, 1.0, a))
+		var tl := fposmod(t, 7.0)
+		if tl < 0.9:
+			var p := tl / 0.9
+			var cabeza := Vector2(s.x * (0.15 + 0.5 * p), s.y * (0.05 + 0.3 * p))
+			var cola := cabeza - Vector2(s.x * 0.12, s.y * 0.08)
+			draw_line(cola, cabeza, Color(1, 1, 1, 0.8 * (1.0 - p)), 3.0)
+			draw_circle(cabeza, 4.0, Color(1, 1, 1, 0.9 * (1.0 - p)))
 var _vel: ColorRect
 
 func configurar(hay_guardado: bool) -> void:
@@ -46,6 +86,9 @@ func configurar(hay_guardado: bool) -> void:
 		sombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sombra.color = Color(0.02, 0.03, 0.12, 0.18)
 		add_child(sombra)
+	_brillos = Brillos.new()
+	_brillos.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_brillos)
 	_vel = ColorRect.new()
 	_vel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_vel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -76,6 +119,7 @@ func configurar(hay_guardado: bool) -> void:
 	_panel.offset_bottom = -36.0
 	_panel.alignment = BoxContainer.ALIGNMENT_END
 	_panel.add_theme_constant_override("separation", 14)
+	_panel.modulate.a = 0.0
 	add_child(_panel)
 	_texto = Label.new()
 	_texto.set_anchors_preset(Control.PRESET_CENTER)
@@ -158,6 +202,11 @@ func _gui_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if _arte != null:
+		_arte.pivot_offset = _arte.size * 0.5
+		_arte.scale = Vector2.ONE * (1.03 + 0.025 * sin(_t * 0.25))
+	if _panel != null and _panel.modulate.a < 1.0:
+		_panel.modulate.a = minf(1.0, _panel.modulate.a + delta * 0.8)
 	queue_redraw()
 
 func _draw() -> void:

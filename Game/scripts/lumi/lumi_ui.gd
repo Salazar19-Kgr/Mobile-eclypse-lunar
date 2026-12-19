@@ -60,8 +60,11 @@ func _build() -> void:
 	_call_button = Button.new()
 	_call_button.text = "Lumi"
 	_call_button.custom_minimum_size = Vector2(96, 96)
-	_call_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_call_button.position = Vector2(-120, -120)
+	_call_button.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_call_button.offset_left = 16.0
+	_call_button.offset_right = 112.0
+	_call_button.offset_top = -116.0
+	_call_button.offset_bottom = -20.0
 	_apply_style(_call_button, 48)
 	if ResourceLoader.exists(PORTRAIT):
 		_call_button.icon = load(PORTRAIT)
@@ -72,9 +75,9 @@ func _build() -> void:
 
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_panel.offset_left = 16
-	_panel.offset_right = -16
-	_panel.offset_top = -230
+	_panel.offset_left = 126
+	_panel.offset_right = -300
+	_panel.offset_top = -200
 	_panel.offset_bottom = -16
 	_panel.visible = false
 	_apply_style(_panel, 24)

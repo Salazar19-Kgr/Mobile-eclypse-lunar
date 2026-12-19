@@ -12,6 +12,8 @@ var combate: Node
 var cfg := {}
 var prog := {}
 var guardado
+signal enemigo_derrotado(nacion, es_jefe)
+
 var nacion := "lunaria"
 var _variantes: Array = []
 var _jefe := {}
@@ -92,7 +94,8 @@ func _aparecer(p: Dictionary) -> void:
 	en.murio.connect(func(_e) -> void:
 		p["pendiente"] = true
 		guardado.marcar_derrotado(p["id"], Time.get_unix_time_from_system())
-		guardado.guardar())
+		guardado.guardar()
+		enemigo_derrotado.emit(nacion, bool(p["jefe"])))
 
 func _process(delta: float) -> void:
 	_acum += delta

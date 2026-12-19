@@ -223,3 +223,44 @@ test('entorno: la niebla no tine el cielo', () => {
   const w = readFileSync(new URL('../Game/scripts/world/prototype_world.gd', import.meta.url), 'utf8');
   assert.match(w, /fog_sky_affect = 0\.0/);
 });
+
+test('misiones: 35, en orden, con objetivos y recompensas validos', () => {
+  const m = leer('misiones.json').misiones;
+  assert.equal(m.length, 35);
+  const ids = new Set(m.map((x) => x.id));
+  assert.equal(ids.size, m.length);
+  for (const x of m) {
+    assert.ok(['hablar', 'viajar', 'derrotar', 'nivel', 'jefe'].includes(x.objetivo.tipo), x.id);
+    assert.ok(x.titulo && x.resumen && x.capitulo, x.id);
+    assert.ok(x.recompensa.eclypsegemas > 0, x.id);
+  }
+});
+
+test('deseos: parametros pedidos por Pablo y destacados con la rareza correcta', () => {
+  const b = leer('banners.json');
+  const p = b.parametros;
+  assert.equal(p.coste_tirada, 45);
+  assert.equal(p.prob_5, 0.006);
+  assert.equal(p.prob_4, 0.051);
+  assert.equal(p.garantia_5, 60);
+  assert.equal(p.garantia_4, 10);
+  assert.equal(p.seleccion_permanente, 180);
+  const pj = Object.fromEntries(leer('personajes.json').personajes.map((x) => [x.id, x]));
+  for (const bn of b.banners) {
+    if (bn.tipo === 'personaje') {
+      assert.equal(pj[bn.destacado_5].rareza, 5, bn.id);
+      for (const id of bn.destacados_4) assert.equal(pj[id].rareza, 4, id);
+    } else {
+      for (const id of bn.pool_5) assert.equal(pj[id].rareza, 5, id);
+      for (const id of bn.pool_4) assert.equal(pj[id].rareza, 4, id);
+    }
+  }
+});
+
+test('eventos: el camino del eclipse tiene 30 dias y recupera los perdidos', () => {
+  const e = leer('eventos.json');
+  const c = e.eventos.find((x) => x.id === 'camino_del_eclipse');
+  assert.equal(c.dias.length, 30);
+  assert.ok(c.recuperar_dias_perdidos);
+  assert.ok(e.segundos_por_dia_prueba < e.segundos_por_dia);
+});
